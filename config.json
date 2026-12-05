@@ -4,7 +4,7 @@
     {"owner": "sp00nznet", "name": "ps3recomp", "branch": "master"},
     {"owner": "soyjxck", "name": "ps3recomp", "branch": "master"}
   ],
-  "recent_days": 14,
+  "recent_days": 30,
   "tiers_note": "First matching rule wins, so specific rules come first; a file no rule matches counts as tier 2. A change's tier is the highest among its files.",
   "tiers": [
     {"tier": 0, "label": "docs/tests/CI", "globs": ["docs/*", "*.md", ".github/*", "tests/*", "*/tests/*", "tools/test_*", "scratch/*", "packaging/*", "templates/*", "LICENSE", "CITATION.cff", "*.pdf"]},
