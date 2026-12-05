@@ -28,12 +28,14 @@ Not listed: 7 closed upstream, untriaged, 1 in trunk.
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 93 to look at
+### Commits on `master` not in the trunk: 95 to look at
 
-Not listed: none; 15 merge commits.
+Not listed: none; 17 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`b51f8b43`](https://github.com/soyjxck/ps3recomp/commit/b51f8b43a3ab3be1bba02374cd5b021d766f9382) | 2026-12-05 | ppu_vmx.h: vector forms with SSE4.1 alone, for the x86-64-v2 (NoAVX2)… | 2 | 2 renderer/runtime |
+| 🆕 new | [`5d553d69`](https://github.com/soyjxck/ps3recomp/commit/5d553d691b3b06bf1a367d7f048436bf1d782064) | 2026-12-05 | cellAtrac: the LGPL ATRAC3plus decoder is off by default | 1 | 1 other platforms, tools or lifter |
 | 🆕 new | [`947286a6`](https://github.com/soyjxck/ps3recomp/commit/947286a6b633d3df4f870457c076a28f7a67871d) | 2026-12-04 | macOS tests: built and passing with Xcode 27; the record cap test on … | 5 | 0 docs/tests/CI |
 | 🆕 new | [`c2348979`](https://github.com/soyjxck/ps3recomp/commit/c234897920512c5c806196741c62fc61b1903e78) | 2026-12-04 | SPU contexts: a wake makes no wait objects for a context that never w… | 4 | 4 SPU/SPURS/threads |
 | 🆕 new | [`38c63429`](https://github.com/soyjxck/ps3recomp/commit/38c63429364050b3bde827e685ef4f2fa0893ea4) | 2026-12-04 | SPU regions: a transfer's tag status is read in line | 4 | 4 SPU/SPURS/threads |
