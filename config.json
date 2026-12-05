@@ -1,0 +1,17 @@
+{
+  "trunk": "dysasm/ps3recomp-ce",
+  "sources": [
+    {"owner": "sp00nznet", "name": "ps3recomp", "branch": "master"},
+    {"owner": "soyjxck", "name": "ps3recomp", "branch": "master"}
+  ],
+  "recent_days": 14,
+  "tiers_note": "First matching rule wins, so specific rules come first; a file no rule matches counts as tier 2. A change's tier is the highest among its files.",
+  "tiers": [
+    {"tier": 0, "label": "docs/tests/CI", "globs": ["docs/*", "*.md", ".github/*", "tests/*", "*/tests/*", "tools/test_*", "scratch/*", "packaging/*", "templates/*", "LICENSE", "CITATION.cff", "*.pdf"]},
+    {"tier": 1, "label": "other platforms, tools or lifter", "globs": ["libs/video/rsx_metal*", "libs/video/rsx_vulkan*", "libs/video/rsx_d3d12_backend*", "*.m", "*.mm", "*macos*", "*linux*", "tools/*", "cmake/*", "CMakeLists.txt", "*/CMakeLists.txt", "requirements.txt"]},
+    {"tier": 4, "label": "SPU/SPURS/threads", "globs": ["runtime/spu/*", "libs/spurs/*", "libs/*/cellSpurs*", "libs/*/cellSync*", "runtime/syscalls/sys_lwmutex*", "runtime/syscalls/sys_lwcond*", "runtime/syscalls/sys_mutex*", "runtime/syscalls/sys_cond*", "runtime/syscalls/sys_event*", "runtime/syscalls/sys_timer*", "runtime/syscalls/sys_semaphore*", "runtime/syscalls/sys_rwlock*", "runtime/syscalls/sys_spu*", "runtime/syscalls/lv2_register.c"]},
+    {"tier": 3, "label": "values a title reads", "globs": ["runtime/syscalls/*", "runtime/ppu/ppu_hle*", "runtime/memory/*", "include/ps3emu/error_codes.h", "libs/video/cellGcm*"]},
+    {"tier": 2, "label": "renderer/runtime", "globs": ["libs/video/*", "runtime/*", "include/*"]},
+    {"tier": 3, "label": "values a title reads", "globs": ["libs/*"]}
+  ]
+}
