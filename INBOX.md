@@ -6,7 +6,7 @@ Status: 🆕 new · 🔁 updated since triage · 👀 to evaluate · ✅ in trun
 
 ## sp00nznet/ps3recomp
 
-### Pull requests (open, or updated in the last 14 days)
+### Pull requests (open, or updated in the last 30 days)
 
 | Status | PR | Updated | State | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
@@ -215,6 +215,102 @@ Status: 🆕 new · 🔁 updated since triage · 👀 to evaluate · ✅ in trun
 | ➖ skipped | [#761](https://github.com/sp00nznet/ps3recomp/pull/761) | 2026-11-21 | closed | tekulvw | fix(spu): clear abandoned drain return points on driver restarts | +12/−1, 2 files | 4 SPU/SPURS/threads |
 | ➖ skipped | [#759](https://github.com/sp00nznet/ps3recomp/pull/759) | 2026-11-21 | closed | tekulvw | fix(lv2): publish initialized event queues under the table lock | +222/−17, 3 files | 4 SPU/SPURS/threads |
 | ➖ skipped | [#760](https://github.com/sp00nznet/ps3recomp/pull/760) | 2026-11-21 | closed | tekulvw | fix(ppu): save the caller TOC slot when a fast HLE handler completes | +162/−3, 3 files | 3 values a title reads |
+| ✅ in trunk | [#640](https://github.com/sp00nznet/ps3recomp/pull/640) | 2026-11-20 | merged | MatRanc | templates: use the Vulkan backend on Linux when built | +8/−0, 1 files | 0 docs/tests/CI |
+| ✅ in trunk | [#643](https://github.com/sp00nznet/ps3recomp/pull/643) | 2026-11-20 | merged | MatRanc | cellSpurs: carry argTaskset through the taskset attribute | +7/−4, 1 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#644](https://github.com/sp00nznet/ps3recomp/pull/644) | 2026-11-20 | merged | MatRanc | sys_memory: fix sys_memory_container_get_size semantics and register syscall 350 | +67/−12, 2 files | 3 values a title reads |
+| ✅ in trunk | [#647](https://github.com/sp00nznet/ps3recomp/pull/647) | 2026-11-20 | merged | MatRanc | cellGcmSys: opt-in dedicated thread for handler delivery (GCM_HANDLER_THREAD=1) | +34/−0, 1 files | 3 values a title reads |
+| ✅ in trunk | [#648](https://github.com/sp00nznet/ps3recomp/pull/648) | 2026-11-20 | merged | MatRanc | cellGcm: set context end to wrap JUMP slot (begin + size - 4) | +15/−3, 2 files | 3 values a title reads |
+| ✅ in trunk | [#649](https://github.com/sp00nznet/ps3recomp/pull/649) | 2026-11-20 | merged | MatRanc | cellSpurs: clamp maxContention and implement cellSpursRequestIdleSpu | +112/−2, 3 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#642](https://github.com/sp00nznet/ps3recomp/pull/642) | 2026-11-20 | merged | MatRanc | cellVideoOut: report stereoscopic 3D resolutions (0x80+) unavailable | +8/−3, 1 files | 2 renderer/runtime |
+| ✅ in trunk | [#645](https://github.com/sp00nznet/ps3recomp/pull/645) | 2026-11-20 | merged | MatRanc | cellFs: implement cellFsFtruncate on the active fd table | +18/−0, 1 files | 2 renderer/runtime |
+| ✅ in trunk | [#641](https://github.com/sp00nznet/ps3recomp/pull/641) | 2026-11-20 | merged | MatRanc | cellFs: implement cellFsAioWrite (0x4CEF342E) alongside cellFsAioRead | +44/−0, 1 files | 2 renderer/runtime |
+| ➖ skipped | [#835](https://github.com/sp00nznet/ps3recomp/pull/835) | 2026-11-19 | closed | MatRanc | sys_timer: yield-spin sub-200us sys_timer_usleep on POSIX/macOS | +13/−1, 1 files | 4 SPU/SPURS/threads |
+| ➖ skipped | [#599](https://github.com/sp00nznet/ps3recomp/pull/599) | 2026-11-11 | closed | DriifterSelf | runtime, lv2: implement sys_gpio_set/get, sys_mempool_create stub, and watchdog stack dump | +71/−11, 3 files | 3 values a title reads |
+| ➖ skipped | [#598](https://github.com/sp00nznet/ps3recomp/pull/598) | 2026-11-11 | closed | DriifterSelf | spurs: implement _cellSpursLFQueuePushBody, jobchain fallback, and NID registration | +177/−21, 4 files | 4 SPU/SPURS/threads |
+| ➖ skipped | [#615](https://github.com/sp00nznet/ps3recomp/pull/615) | 2026-11-11 | closed | DriifterSelf | spu_program_pipeline: resolve call/branch targets iteratively and detect data cutoffs | +29/−10, 1 files | 1 other platforms, tools or lifter |
+| ➖ skipped | [#213](https://github.com/sp00nznet/ps3recomp/pull/213) | 2026-11-10 | closed | NoahBPeterson | LLE firmware boot, SPU/PPU/lv2 correctness fixes and conformance suites (inFamous) | +58380/−4410, 187 files | 4 SPU/SPURS/threads (files truncated) |
+| ➖ skipped | [#763](https://github.com/sp00nznet/ps3recomp/pull/763) | 2026-11-10 | closed draft | tekulvw | perf(video): batch bounded plain-state FIFO packets | +940/−9, 24 files | 3 values a title reads |
+| ✅ in trunk | [#485](https://github.com/sp00nznet/ps3recomp/pull/485) | 2026-11-09 | merged | n0madic | rsx_vp_decompiler: branch on the transform branch bits; leaders up to slot 544 | +148/−7, 5 files | 2 renderer/runtime |
+| ➖ skipped | [#673](https://github.com/sp00nznet/ps3recomp/pull/673) | 2026-11-08 | closed | xuxinsss | spu: cut lock-line contention cost in SPURS atomic storms | +783/−263, 83 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#688](https://github.com/sp00nznet/ps3recomp/pull/688) | 2026-11-06 | merged | mmkzer0 | spu_interp: decode by one 2048-entry table indexed by insn >> 21 | +873/−335, 5 files | 4 SPU/SPURS/threads |
+| ➖ skipped | [#536](https://github.com/sp00nznet/ps3recomp/pull/536) | 2026-11-06 | closed | Kurtisone | vulkan engine: each draw gets its own vertices, indices, constants and descriptor set | +135/−52, 1 files | 1 other platforms, tools or lifter |
+| ➖ skipped | [#487](https://github.com/sp00nznet/ps3recomp/pull/487) | 2026-11-06 | closed | tekulvw | fix(cellVoice): add cellVoiceResetPort, cellVoiceUpdatePort, cellVoiceGetSignalState | +231/−0, 4 files | 3 values a title reads |
+| ➖ skipped | [#626](https://github.com/sp00nznet/ps3recomp/pull/626) | 2026-11-06 | closed | MaChInEgUn3 | spu_channels: MFC parameter channel writes latch without mfc_for | +155946/−155932, 616 files | 3 values a title reads (files truncated) |
+| ✅ in trunk | [#607](https://github.com/sp00nznet/ps3recomp/pull/607) | 2026-11-06 | merged | n0madic | test_trophy_registration: link again, and run in CI | +33/−1, 2 files | 0 docs/tests/CI |
+| ✅ in trunk | [#616](https://github.com/sp00nznet/ps3recomp/pull/616) | 2026-11-06 | merged | DriifterSelf | cellSysutilNpEula: provide cellSysutilNpEulaCheck legacy compatibility stub | +8/−0, 2 files | 3 values a title reads |
+| ✅ in trunk | [#624](https://github.com/sp00nznet/ps3recomp/pull/624) | 2026-11-06 | merged | MaxLeiter | lv2 SPU group syscalls: destroy of a running group, group_start state, error returns | +272/−31, 3 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#470](https://github.com/sp00nznet/ps3recomp/pull/470) | 2026-11-06 | merged | erikomis | metal engine: PS3_AA=smaa, PS3_VIBRANCE and PS3_CONTRAST in the present pass | +17420/−43, 11 files | 2 runtime (unmatched) |
+| ✅ in trunk | [#515](https://github.com/sp00nznet/ps3recomp/pull/515) | 2026-11-06 | merged | erikomis | ps3_env_once(): look an environment switch up once per name | +306/−57, 9 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#566](https://github.com/sp00nznet/ps3recomp/pull/566) | 2026-11-06 | merged | rigaz29 | cellGcmSys: GCM_FIFO_SEGMENT hands the command ring out in segments | +96/−10, 2 files | 3 values a title reads |
+| ✅ in trunk | [#569](https://github.com/sp00nznet/ps3recomp/pull/569) | 2026-11-06 | merged | n0madic | rsx: tiles bound over main memory are tiled for every RSX access | +1100/−21, 25 files | 3 values a title reads |
+| ✅ in trunk | [#585](https://github.com/sp00nznet/ps3recomp/pull/585) | 2026-11-06 | merged | n0madic | rsx engine: block-compressed (DXT) 3D textures go up as volumes | +168/−4, 3 files | 2 renderer/runtime |
+| ✅ in trunk | [#591](https://github.com/sp00nznet/ps3recomp/pull/591) | 2026-11-06 | merged | sp00nznet | CONTRIBUTING: cite the SDK or the hardware docs for facts, RPCS3 for behaviour | +6/−0, 1 files | 0 docs/tests/CI |
+| ✅ in trunk | [#596](https://github.com/sp00nznet/ps3recomp/pull/596) | 2026-11-06 | merged | xuxinsss | ppu_thread: backfill the main thread's stack addr/size after register_main | +23/−0, 2 files | 3 values a title reads |
+| ✅ in trunk | [#597](https://github.com/sp00nznet/ps3recomp/pull/597) | 2026-11-06 | merged | DriifterSelf | rsx_vertex_fetch: expand missing attribute components (w = 1.0f) | +10/−0, 1 files | 2 renderer/runtime |
+| ✅ in trunk | [#600](https://github.com/sp00nznet/ps3recomp/pull/600) | 2026-11-06 | merged | DriifterSelf | rsx_d3d12: expand descriptor ranges to 16 units, MAX_OFF_RTS to 64, track row pitch, and … | +76/−64, 1 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#604](https://github.com/sp00nznet/ps3recomp/pull/604) | 2026-11-06 | merged | n0madic | rsx_draw_engine: release a recreated depth target's snapshot once | +4/−2, 2 files | 2 renderer/runtime |
+| ✅ in trunk | [#605](https://github.com/sp00nznet/ps3recomp/pull/605) | 2026-11-06 | merged | n0madic | PS3_DEV_FLASH may name several roots, resolved in one place | +225/−2, 11 files | 3 values a title reads |
+| ✅ in trunk | [#606](https://github.com/sp00nznet/ps3recomp/pull/606) | 2026-11-06 | merged | n0madic | cellAudio: AUDIO_WAV and AUDIO_PEAK on the POSIX mix thread too, holes in AUDIO_RATE | +48/−11, 1 files | 3 values a title reads |
+| ✅ in trunk | [#608](https://github.com/sp00nznet/ps3recomp/pull/608) | 2026-11-06 | merged | n0madic | test_gcm_flip_status: execute each flip before its tick, and run in CI | +38/−1, 2 files | 0 docs/tests/CI |
+| ✅ in trunk | [#609](https://github.com/sp00nznet/ps3recomp/pull/609) | 2026-11-06 | merged | n0madic | rsx_shader_msl: name the translator in the MSL cache by a hash of its sources | +24/−0, 2 files | 2 renderer/runtime |
+| ✅ in trunk | [#610](https://github.com/sp00nznet/ps3recomp/pull/610) | 2026-11-06 | merged | n0madic | ppu_loader: build with MinGW GCC | +6/−1, 1 files | 2 renderer/runtime |
+| ✅ in trunk | [#611](https://github.com/sp00nznet/ps3recomp/pull/611) | 2026-11-06 | merged | n0madic | cellAtrac: PS3RECOMP_ATRAC_LGPL=OFF links a stub in place of the LGPL decoder | +44/−3, 4 files | 2 runtime (unmatched) |
+| ✅ in trunk | [#612](https://github.com/sp00nznet/ps3recomp/pull/612) | 2026-11-06 | merged | n0madic | cellPad: the keyboard fallback on port 0 on macOS and with SDL | +315/−76, 5 files | 3 values a title reads |
+| ✅ in trunk | [#613](https://github.com/sp00nznet/ps3recomp/pull/613) | 2026-11-06 | merged | n0madic | Metal: a Quit item in the app menu, and no alert sound on a key press | +41/−4, 1 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#614](https://github.com/sp00nznet/ps3recomp/pull/614) | 2026-11-06 | merged | n0madic | Resizable window: the picture keeps its aspect ratio, and PS3RECOMP_FULLSCREEN starts in … | +115/−8, 2 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#617](https://github.com/sp00nznet/ps3recomp/pull/617) | 2026-11-06 | merged | DriifterSelf | rsx_d3d12: implement upload_quad_strip_vp and support QUAD_STRIP and POLYGON primitives | +75/−5, 1 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#618](https://github.com/sp00nznet/ps3recomp/pull/618) | 2026-11-06 | merged | DriifterSelf | rsx_d3d12: apply unnormalized texture scaling in fragment program PSO pipeline | +37/−4, 1 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#619](https://github.com/sp00nznet/ps3recomp/pull/619) | 2026-11-06 | merged | MaxLeiter | spu channels: ordered wakeups, masked RdEventStat, word SRR0, aligned atomic LSA | +312/−3, 3 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#620](https://github.com/sp00nznet/ps3recomp/pull/620) | 2026-11-06 | merged | MaxLeiter | fs: SDK open flags and error codes in sys_fs, EBADF/EMFILE/EINVAL, file times and dot ent… | +918/−67, 7 files | 3 values a title reads |
+| ✅ in trunk | [#621](https://github.com/sp00nznet/ps3recomp/pull/621) | 2026-11-06 | merged | MaxLeiter | lv2 sync primitives: trylock EDEADLK, timeouts, rwlock timed locks and destroy rules, lwm… | +792/−25, 11 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#622](https://github.com/sp00nznet/ps3recomp/pull/622) | 2026-11-06 | merged | MaxLeiter | sys_event: queue destroy honours its mode, timed receive runs to an absolute deadline | +340/−13, 4 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#623](https://github.com/sp00nznet/ps3recomp/pull/623) | 2026-11-06 | merged | MaxLeiter | sys_ppu_thread: Windows join no longer frees the slot under the exiting thread | +214/−1, 4 files | 3 values a title reads |
+| ✅ in trunk | [#625](https://github.com/sp00nznet/ps3recomp/pull/625) | 2026-11-06 | merged | MaxLeiter | HLE heap delete_heap and bounds; boot_main window close quits through ps3_host_quit | +50/−4, 4 files | 3 values a title reads |
+| ✅ in trunk | [#627](https://github.com/sp00nznet/ps3recomp/pull/627) | 2026-11-06 | merged | undecuple | sync_stress: take the tick differences modulo 2^32 so the suite passes after 24.8 days of… | +2/−2, 1 files | 0 docs/tests/CI |
+| ✅ in trunk | [#629](https://github.com/sp00nznet/ps3recomp/pull/629) | 2026-11-06 | merged | rigaz29 | SPURS: CellSpurs2 with 32 workloads, Taskset2, and tasks an SPU creates | +424/−68, 10 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#634](https://github.com/sp00nznet/ps3recomp/pull/634) | 2026-11-06 | merged | rigaz29 | ppu: per-thread caches for HLE NID lookups, profiler breadcrumbs and indirect-call target… | +90/−11, 4 files | 3 values a title reads |
+| ✅ in trunk | [#635](https://github.com/sp00nznet/ps3recomp/pull/635) | 2026-11-06 | merged | rigaz29 | GCM/RSX: offset tables that follow map and unmap, a report hold for SPU task rounds, FP h… | +249/−28, 14 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#636](https://github.com/sp00nznet/ps3recomp/pull/636) | 2026-11-06 | merged | MaChInEgUn3 | spu: relocatable lifts for position-independent code placed anywhere in LS | +145/−26, 5 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#637](https://github.com/sp00nznet/ps3recomp/pull/637) | 2026-11-06 | merged | MaChInEgUn3 | spu_context: quadword LS access as one load/store and a word-swap pshufb on SSSE3 x86 (SP… | +22/−3, 2 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#651](https://github.com/sp00nznet/ps3recomp/pull/651) | 2026-11-06 | merged | tekulvw | ppu: honor the executable primary thread priority | +180/−7, 7 files | 3 values a title reads |
+| ✅ in trunk | [#654](https://github.com/sp00nznet/ps3recomp/pull/654) | 2026-11-06 | merged | tekulvw | spu: reject unrelated large GETs in address-only overlay registries | +238/−2, 3 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#656](https://github.com/sp00nznet/ps3recomp/pull/656) | 2026-11-06 | merged | Tzeentchnet | docs: make Apple Silicon setup match CI | +121/−53, 7 files | 0 docs/tests/CI |
+| ✅ in trunk | [#659](https://github.com/sp00nznet/ps3recomp/pull/659) | 2026-11-06 | merged | MaChInEgUn3 | spurs: SPURS_IDLE_MAX caps the kernel's idle back-off (default unchanged) | +17/−1, 1 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#670](https://github.com/sp00nznet/ps3recomp/pull/670) | 2026-11-06 | merged | undecuple | Fragment programs: honour the per-source input precision modifiers | +125/−0, 2 files | 2 renderer/runtime |
+| ✅ in trunk | [#672](https://github.com/sp00nznet/ps3recomp/pull/672) | 2026-11-06 | merged | MaChInEgUn3 | spu_coherency: holder list as a contiguous array, prefetched | +44/−34, 1 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#652](https://github.com/sp00nznet/ps3recomp/pull/652) | 2026-11-06 | merged | tekulvw | ppu: distinguish completed callbacks from missing dispatch | +94/−5, 3 files | 2 renderer/runtime |
+| ✅ in trunk | [#653](https://github.com/sp00nznet/ps3recomp/pull/653) | 2026-11-06 | merged | tekulvw | sail: retain the allocator argument in its embedded callback record | +128/−28, 4 files | 3 values a title reads |
+| ✅ in trunk | [#657](https://github.com/sp00nznet/ps3recomp/pull/657) | 2026-11-06 | merged | Tzeentchnet | macOS: bound walker profiling by elapsed time | +31/−12, 3 files | 3 values a title reads |
+| ✅ in trunk | [#658](https://github.com/sp00nznet/ps3recomp/pull/658) | 2026-11-06 | merged | tekulvw | fix(video): preserve explicit current vertex colors | +130/−15, 8 files | 2 renderer/runtime |
+| ✅ in trunk | [#660](https://github.com/sp00nznet/ps3recomp/pull/660) | 2026-11-06 | merged | StepanovGV2021 | cellGcmSys: report 249 MiB of local memory, which fits a 28-bit heap | +1/−1, 1 files | 3 values a title reads |
+| ✅ in trunk | [#666](https://github.com/sp00nznet/ps3recomp/pull/666) | 2026-11-06 | merged | MaChInEgUn3 | spu_coherency: the lock-line spin sleeps after ~1 ms | +14/−2, 1 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#668](https://github.com/sp00nznet/ps3recomp/pull/668) | 2026-11-06 | merged | undecuple | MinGW: header-defined shared data with selectany, and timespec_get on msvcrt | +117/−2, 7 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#669](https://github.com/sp00nznet/ps3recomp/pull/669) | 2026-11-06 | merged | undecuple | D3D12: pick the high-performance adapter in both renderers, with a WARP fallback | +375/−42, 6 files | 2 renderer/runtime |
+| ✅ in trunk | [#671](https://github.com/sp00nznet/ps3recomp/pull/671) | 2026-11-06 | merged | undecuple | cellAdec: decode AC3 through the run-time FFmpeg loader | +544/−33, 5 files | 3 values a title reads |
+| ✅ in trunk | [#674](https://github.com/sp00nznet/ps3recomp/pull/674) | 2026-11-06 | merged | undecuple | vmx: compute vmaddfp/vnmsubfp without a libm call per lane | +98/−2, 3 files | 2 renderer/runtime |
+| ✅ in trunk | [#675](https://github.com/sp00nznet/ps3recomp/pull/675) | 2026-11-06 | merged | undecuple | gcm: decode the new-style JUMP in the FIFO walker | +154/−5, 4 files | 3 values a title reads |
+| ✅ in trunk | [#676](https://github.com/sp00nznet/ps3recomp/pull/676) | 2026-11-06 | merged | undecuple | gcm: print tile and zcull call lines only in verbose mode | +114/−8, 4 files | 3 values a title reads |
+| ✅ in trunk | [#677](https://github.com/sp00nznet/ps3recomp/pull/677) | 2026-11-06 | merged | tekulvw | perf(spu): NEON fi and cflts on ARM64 | +130/−0, 3 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#678](https://github.com/sp00nznet/ps3recomp/pull/678) | 2026-11-06 | merged | tekulvw | fix(build): export the runtime's probed SSE4.1 requirement to consumers | +163/−1, 3 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#679](https://github.com/sp00nznet/ps3recomp/pull/679) | 2026-11-06 | merged | tekulvw | feat(np): answer presence details and entitlement list queries offline | +107/−0, 8 files | 3 values a title reads |
+| ✅ in trunk | [#680](https://github.com/sp00nznet/ps3recomp/pull/680) | 2026-11-06 | merged | tekulvw | ci: run macOS jobs on the macos-15 runner image | +6/−3, 2 files | 0 docs/tests/CI |
+| ✅ in trunk | [#681](https://github.com/sp00nznet/ps3recomp/pull/681) | 2026-11-06 | merged | tekulvw | feat(video): R32F and RGBA32F colour targets in the Vulkan engine | +112/−9, 3 files | 2 renderer/runtime |
+| ✅ in trunk | [#682](https://github.com/sp00nznet/ps3recomp/pull/682) | 2026-11-06 | merged | tekulvw | fix(video): keep stale engine releases off live Vulkan objects | +50/−5, 1 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#683](https://github.com/sp00nznet/ps3recomp/pull/683) | 2026-11-06 | merged | tekulvw | perf(spu): four-lane SSE4.1 form of the single-precision helpers | +229/−1, 5 files | 4 SPU/SPURS/threads |
+| ✅ in trunk | [#684](https://github.com/sp00nznet/ps3recomp/pull/684) | 2026-11-06 | merged | ohkora | ppu_sysprx: contended sys_lwmutex_trylock returns CELL_EBUSY | +127/−1, 2 files | 2 renderer/runtime |
+| ✅ in trunk | [#685](https://github.com/sp00nznet/ps3recomp/pull/685) | 2026-11-06 | merged | ohkora | cellPamf: reader calls on an uninitialised reader return INVALID_ARG | +243/−12, 3 files | 3 values a title reads |
+| ✅ in trunk | [#689](https://github.com/sp00nznet/ps3recomp/pull/689) | 2026-11-06 | merged | undecuple | cellSysutilAvc2: export Load, Unload and the setters | +135/−0, 5 files | 3 values a title reads |
+| ✅ in trunk | [#690](https://github.com/sp00nznet/ps3recomp/pull/690) | 2026-11-06 | merged | undecuple | sceNpSignaling: connections for Matching2 room members, context ids from 1, ActivateConne… | +395/−31, 8 files | 3 values a title reads |
+| ✅ in trunk | [#691](https://github.com/sp00nznet/ps3recomp/pull/691) | 2026-11-06 | merged | xuxinsss | ppu_lifter: recover module TOC from OPD majority when .got section name is absent | +41/−0, 1 files | 1 other platforms, tools or lifter |
+| ✅ in trunk | [#692](https://github.com/sp00nznet/ps3recomp/pull/692) | 2026-11-06 | merged | erikomis | cellGame: report 40 GiB - 256 KiB free above 4 GiB, so hddFreeSizeKB * 1024 cannot wrap | +42/−5, 3 files | 3 values a title reads |
+| ✅ in trunk | [#693](https://github.com/sp00nznet/ps3recomp/pull/693) | 2026-11-06 | merged | erikomis | rsx engine: honour SET_ZMIN_MAX_CONTROL's depth clamp | +203/−0, 8 files | 2 renderer/runtime |
+| ✅ in trunk | [#694](https://github.com/sp00nznet/ps3recomp/pull/694) | 2026-11-06 | merged | erikomis | rsx engine: emulate the depth-bounds test where the backend has none (Metal) | +366/−5, 7 files | 2 renderer/runtime |
+| ✅ in trunk | [#695](https://github.com/sp00nznet/ps3recomp/pull/695) | 2026-11-06 | merged | xuxinsss | D3D12: present the CPU-blit scanout when a frame has zero RSX commands | +121/−1, 2 files | 3 values a title reads |
+| ✅ in trunk | [#696](https://github.com/sp00nznet/ps3recomp/pull/696) | 2026-11-06 | merged | sp00nznet | v0.19.0 "Eighty-One": unify the open PRs | +30609/−1358, 210 files | 4 SPU/SPURS/threads (files truncated) |
+| ➖ skipped | [#517](https://github.com/sp00nznet/ps3recomp/pull/517) | 2026-11-06 | closed | rigaz29 | spu_channels: read SPU_PCSAMPLE once, not on every DMA | +10/−3, 1 files | 4 SPU/SPURS/threads |
+| ➖ skipped | [#528](https://github.com/sp00nznet/ps3recomp/pull/528) | 2026-11-06 | closed | rigaz29 | ppu_loader: skip the debug watch call on guest stores when no watch is set | +18/−5, 1 files | 2 renderer/runtime |
+| ➖ skipped | [#545](https://github.com/sp00nznet/ps3recomp/pull/545) | 2026-11-06 | closed | erikomis | spu_dma: the PUT poison scan runs only under SPU_POISON_DMA=1 | +14/−1, 1 files | 4 SPU/SPURS/threads |
+| ➖ skipped | [#550](https://github.com/sp00nznet/ps3recomp/pull/550) | 2026-11-06 | closed | rigaz29 | spu_helpers: SSE4.1 forms of the integer and quadword-shift helpers | +146/−5, 3 files | 4 SPU/SPURS/threads |
 | ➖ skipped | [#582](https://github.com/sp00nznet/ps3recomp/pull/582) | 2026-11-06 | open | rigaz29 | spu_context: the local-store diagnostics behind one gate | +151/−18, 2 files | 4 SPU/SPURS/threads |
 | 👀 to evaluate | [#555](https://github.com/sp00nznet/ps3recomp/pull/555) | 2026-11-06 | open | rigaz29 | rsx_d3d12: keep compiled guest shaders on disk | +179/−6, 1 files | 1 other platforms, tools or lifter |
 | 👀 to evaluate | [#584](https://github.com/sp00nznet/ps3recomp/pull/584) | 2026-11-06 | open | rigaz29 | rsx_d3d12: build guest shaders and pipelines on worker threads | +504/−35, 1 files | 1 other platforms, tools or lifter |
@@ -222,6 +318,9 @@ Status: 🆕 new · 🔁 updated since triage · 👀 to evaluate · ✅ in trun
 | 👀 to evaluate | [#632](https://github.com/sp00nznet/ps3recomp/pull/632) | 2026-11-06 | open | rigaz29 | SPU: round-toward-zero single precision on x86, SSE4.1 quadword bit shifts, a parked poll… | +376/−42, 6 files | 4 SPU/SPURS/threads |
 | 👀 to evaluate | [#630](https://github.com/sp00nznet/ps3recomp/pull/630) | 2026-11-06 | open | rigaz29 | SPURS: a worker picks its next workload itself; profiling for policy modules | +1013/−114, 14 files | 4 SPU/SPURS/threads |
 | 👀 to evaluate | [#633](https://github.com/sp00nznet/ps3recomp/pull/633) | 2026-11-06 | open | rigaz29 | Saves under PS3_HDD0_ROOT and their backups, the wall clock on Windows, usleep on a high-… | +359/−20, 6 files | 4 SPU/SPURS/threads |
+| ➖ skipped | [#593](https://github.com/sp00nznet/ps3recomp/pull/593) | 2026-11-06 | closed | sp00nznet | Add .github/CODEOWNERS for the paths that execute | +40/−0, 1 files | 0 docs/tests/CI |
+| ➖ skipped | [#592](https://github.com/sp00nznet/ps3recomp/pull/592) | 2026-11-06 | closed | sp00nznet | release.yml: scope the write token to the job that publishes | +20/−1, 1 files | 0 docs/tests/CI |
+| ➖ skipped | [#590](https://github.com/sp00nznet/ps3recomp/pull/590) | 2026-11-06 | closed | sp00nznet | .github/workflows: pin the five third-party actions to commit SHAs | +13/−13, 5 files | 0 docs/tests/CI |
 
 ### Releases
 
@@ -245,7 +344,7 @@ None.
 
 ## soyjxck/ps3recomp
 
-### Pull requests (open, or updated in the last 14 days)
+### Pull requests (open, or updated in the last 30 days)
 
 | Status | PR | Updated | State | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
