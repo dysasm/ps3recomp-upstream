@@ -1,35 +1,32 @@
 #!/usr/bin/env python3
 """Build INBOX.md: what upstream has that the trunk (config.json "trunk") has
-not triaged yet, from data/ (scripts/collect.py) and a clone of the trunk.
+neither taken nor triaged, from data/ (scripts/collect.py) and a clone of the trunk.
 
 The trunk clone must have each source's branch fetched (default ref
-refs/upstream/<owner>; override with --ref owner=refname). From it the inbox
-learns which upstream commits and releases are already in the trunk, which
-files each commit touches, and the trunk's decisions in docs/UPSTREAM_PRS.md
-(Merged / Rejected / Already covered / To evaluate).
+refs/upstream/<owner>; override with --ref owner=refname). The trunk's record of
+verdicts is its docs/upstream/triage.jsonl (one line per triaged pull request,
+commit, commit series or release; see the trunk's docs/upstream/README.md).
 
-Status:  NEW not triaged | UPDATED new commits since it was triaged |
-         EVAL triaged, to evaluate | DONE in the trunk | SKIP rejected or covered
-Risk tier hint (config.json "tiers", the trunk's .agents/skills/pr-review):
-         the highest tier among the files a change touches.
+Listed, one row each:
+  🆕 new       not in the trunk and not triaged
+  🔁 updated   a pull request whose head moved since its verdict
+Counted only: in the trunk already, triaged (by verdict), closed upstream untriaged.
+Tier: a hint from the files a change touches (config.json "tiers", first match wins).
 
-triage/reviewed.json records what has been triaged: PR heads, commit ids,
-release ids. triage/announced.json records what the daily issue comment has
-already listed; --new writes a Markdown list of items not announced yet.
+--new writes the listed items not announced before (triage/announced.json) for
+the daily issue comment.
 
 usage: scripts/inbox.py --ce <trunk clone> [--ref owner=ref ...] [--new new.md]
 Python 3.9+, standard library only.
 """
 import argparse
-import datetime as dt
+import collections
 import fnmatch
 import json
 import pathlib
-import re
 import subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-ICON = {"NEW": "🆕 new", "UPDATED": "🔁 updated", "EVAL": "👀 to evaluate", "DONE": "✅ in trunk", "SKIP": "➖ skipped"}
 
 
 def load_jsonl_dir(d):
@@ -44,14 +41,12 @@ def git(ce, *args):
 
 
 def in_trunk(ce, oid):
-    if not oid:
-        return False
-    return subprocess.run(["git", "-C", str(ce), "merge-base", "--is-ancestor", oid, "HEAD"],
-                          capture_output=True).returncode == 0
+    return bool(oid) and subprocess.run(["git", "-C", str(ce), "merge-base", "--is-ancestor", oid, "HEAD"],
+                                        capture_output=True).returncode == 0
 
 
 def tier_of(paths, tiers):
-    best, label = None, ""
+    best, label = None, "no files"
     for p in paths:
         t, l = 2, "runtime (unmatched)"
         for rule in tiers:   # first matching rule wins (config.json lists specific rules first)
@@ -60,29 +55,16 @@ def tier_of(paths, tiers):
                 break
         if best is None or t > best:
             best, label = t, l
-    return (best, label) if best is not None else (None, "no files")
-
-
-def decisions(ce):
-    """{pr number: section} from the trunk's docs/UPSTREAM_PRS.md (sp00nznet PRs)."""
-    text = git(ce, "show", "HEAD:docs/UPSTREAM_PRS.md")
-    out, section = {}, None
-    for line in text.splitlines():
-        if line.startswith("## "):
-            h = line[3:].lower()
-            section = ("Merged" if h.startswith("merged") else "Rejected" if h.startswith("rejected")
-                       else "Covered" if h.startswith("already") else "To evaluate" if h.startswith("to evaluate")
-                       else None)
-            continue
-        m = re.match(r"\|\s*\[#(\d+)\]\(https://github\.com/sp00nznet/ps3recomp/pull/\d+\)", line)
-        if m and section:
-            out[int(m.group(1))] = section
-    return out
+    return best, label
 
 
 def cell(s, n=90):
     s = (s or "").replace("|", "\\|").replace("\n", " ").strip()
     return s if len(s) <= n else s[:n - 1] + "…"
+
+
+def counts_line(c):
+    return ", ".join(f"{v} {k}" for k, v in sorted(c.items(), key=lambda kv: -kv[1])) or "none"
 
 
 def main():
@@ -94,17 +76,20 @@ def main():
     args = ap.parse_args()
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     refs = dict(r.split("=", 1) for r in args.ref)
-    rev_path = ROOT / "triage" / "reviewed.json"
-    reviewed = json.loads(rev_path.read_text(encoding="utf-8")) if rev_path.exists() else {}
-    rev_pulls, rev_commits, rev_rel = reviewed.get("pulls", {}), set(reviewed.get("commits", [])), set(reviewed.get("releases", []))
-    dec = decisions(args.ce)
+    triage = {}
+    triaged_commits = {}
+    for line in git(args.ce, "show", "HEAD:docs/upstream/triage.jsonl").splitlines():
+        if line.strip():
+            r = json.loads(line)
+            triage[r["id"]] = r
+            for c in r.get("commits") or []:
+                triaged_commits[c] = r
     trunk_head = git(args.ce, "rev-parse", "--short", "HEAD").strip()
-    cutoff = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=cfg["recent_days"])).strftime("%Y-%m-%dT%H:%M:%SZ")
 
-    items = []   # (key, status, section, line) for the new-items list
+    listed = []   # (key, line for the issue comment)
     lines = ["# Upstream inbox", "",
-             f"What `{', '.join(s['owner'] + '/' + s['name'] for s in cfg['sources'])}` have that `{cfg['trunk']}` (at `{trunk_head}`) has not taken or triaged. Generated by `scripts/inbox.py`; do not edit by hand. Triage rules: [AGENTS.md](AGENTS.md).", "",
-             "Status: 🆕 new · 🔁 updated since triage · 👀 to evaluate · ✅ in trunk · ➖ rejected or covered. Tier: the highest risk tier among the files touched (0 docs/tests … 4 SPU/SPURS/threads; see the trunk's `.agents/skills/pr-review`).", ""]
+             f"What `{', '.join(s['owner'] + '/' + s['name'] for s in cfg['sources'])}` have that `{cfg['trunk']}` (at `{trunk_head}`) has neither taken nor triaged. Generated daily by `scripts/inbox.py`; do not edit. Verdicts live in the trunk's `docs/upstream/triage.jsonl`, open work in its `docs/upstream/QUEUE.md`. Triage rules: [AGENTS.md](AGENTS.md).", "",
+             "🆕 new · 🔁 updated since its verdict. Tier: a hint from the files touched (0 docs/tests … 4 SPU/SPURS/threads; the trunk's `.agents/skills/pr-review` has the real tiers).", ""]
 
     for src in cfg["sources"]:
         owner, name = src["owner"], src["name"]
@@ -112,73 +97,71 @@ def main():
         base = ROOT / "data" / owner
         pulls = load_jsonl_dir(base / "pulls")
         commits = {c["id"]: c for c in load_jsonl_dir(base / "commits")}
-        rels = [json.loads(l) for l in (base / "releases.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()] \
-            if (base / "releases.jsonl").exists() else []
+        rel_path = base / "releases.jsonl"
+        rels = [json.loads(l) for l in rel_path.read_text(encoding="utf-8").splitlines() if l.strip()] if rel_path.exists() else []
         lines += [f"## {repo}", ""]
 
-        # Pull requests: open ones, and any updated recently.
-        rows = []
+        # Pull requests.
+        rows, other = [], collections.Counter()
         for p in sorted(pulls, key=lambda r: r["updated"], reverse=True):
-            if p["state"] != "OPEN" and p["updated"] < cutoff:
+            t = triage.get(p["id"])
+            if t and t.get("head") and t["head"] != p["head"] and p["state"] == "OPEN":
+                st = "🔁 updated"
+            elif t:
+                other["triaged: " + t["verdict"]] += 1
                 continue
-            key = p["id"]
-            d = dec.get(p["number"]) if owner == "sp00nznet" else None
-            if p["state"] == "MERGED" and in_trunk(args.ce, p.get("merge_commit")):
-                st = "DONE"
-            elif d == "Merged":
-                st = "DONE"
-            elif d in ("Rejected", "Covered"):
-                st = "SKIP"
-            elif key in rev_pulls and rev_pulls[key] != p["head"]:
-                st = "UPDATED"
-            elif d == "To evaluate" or key in rev_pulls:
-                st = "EVAL"
+            elif p["state"] == "MERGED" and in_trunk(args.ce, p.get("merge_commit")):
+                other["in trunk"] += 1
+                continue
+            elif p["state"] != "OPEN":
+                other["closed upstream, untriaged"] += 1
+                continue
             else:
-                st = "NEW"
-            if p["state"] == "CLOSED" and st in ("NEW", "EVAL"):
-                st = "SKIP"
-            t, tl = tier_of([f[0] for f in p["files"]], cfg["tiers"])
-            state = p["state"].lower() + (" draft" if p["draft"] else "")
-            line = (f"| {ICON[st]} | [#{p['number']}]({p['url']}) | {p['updated'][:10]} | {state} | {cell(p['author'], 20)} | "
-                    f"{cell(p['title'])} | +{p['additions']}/−{p['deletions']}, {p['changed_files']} files | "
-                    f"{'' if t is None else t} {tl}{' (files truncated)' if p['files_truncated'] else ''} |")
-            rows.append(line)
-            items.append((key + "@" + p["head"], st, repo, f"- {ICON[st]} PR [{repo}#{p['number']}]({p['url']}): {cell(p['title'], 120)} (tier {t})"))
-        lines += [f"### Pull requests (open, or updated in the last {cfg['recent_days']} days)", ""]
+                st = "🆕 new"
+            tier, tl = tier_of([f[0] for f in p["files"]], cfg["tiers"])
+            rows.append(f"| {st} | [#{p['number']}]({p['url']}) | {p['updated'][:10]} | {'draft' if p['draft'] else ''} | "
+                        f"{cell(p['author'], 20)} | {cell(p['title'])} | +{p['additions']}/−{p['deletions']}, {p['changed_files']} files | "
+                        f"{'' if tier is None else tier} {tl}{' (files truncated)' if p['files_truncated'] else ''} |")
+            listed.append((f"{p['id']}@{p['head']}", f"- {st} PR [{repo}#{p['number']}]({p['url']}): {cell(p['title'], 120)} (tier {tier})"))
+        lines += [f"### Pull requests: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
         if rows:
-            lines += ["| Status | PR | Updated | State | Author | Title | Size | Tier |", "|---|---|---|---|---|---|---|---|"] + rows
-        else:
-            lines += ["None."]
-        lines.append("")
+            lines += ["| | PR | Updated | Draft | Author | Title | Size | Tier |", "|---|---|---|---|---|---|---|---|"] + rows + [""]
 
         # Releases.
-        rows = []
+        rows, other = [], collections.Counter()
         for r in sorted(rels, key=lambda r: r["created"], reverse=True):
-            st = "DONE" if in_trunk(args.ce, r.get("commit")) else ("EVAL" if r["id"] in rev_rel else "NEW")
-            rows.append(f"| {ICON[st]} | [{cell(r['tag'], 30)}]({r['url']}) | {(r['published'] or r['created'])[:10]} | {cell(r['name'], 60)} |")
-            items.append((r["id"], st, repo, f"- {ICON[st]} release [{repo} {r['tag']}]({r['url']}): {cell(r['name'], 100)}"))
-        lines += ["### Releases", ""]
-        lines += (["| Status | Tag | Date | Name |", "|---|---|---|---|"] + rows) if rows else ["None."]
-        lines.append("")
+            if r["id"] in triage:
+                other["triaged: " + triage[r["id"]]["verdict"]] += 1
+            elif in_trunk(args.ce, r.get("commit")):
+                other["in trunk"] += 1
+            else:
+                rows.append(f"| 🆕 new | [{cell(r['tag'], 30)}]({r['url']}) | {(r['published'] or r['created'])[:10]} | {cell(r['name'], 60)} |")
+                listed.append((r["id"], f"- 🆕 release [{repo} {r['tag']}]({r['url']}): {cell(r['name'], 100)}"))
+        lines += [f"### Releases: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
+        if rows:
+            lines += ["| | Tag | Date | Name |", "|---|---|---|---|"] + rows + [""]
 
         # Commits on the default branch that the trunk does not have.
         ref = refs.get(owner, f"refs/upstream/{owner}")
         missing = git(args.ce, "rev-list", "--no-merges", ref, "^HEAD").split()
         merges = git(args.ce, "rev-list", "--merges", "--count", ref, "^HEAD").strip() or "0"
-        rows = []
+        rows, other = [], collections.Counter()
         for oid in missing:
+            if oid in triaged_commits:
+                other["triaged: " + triaged_commits[oid]["verdict"]] += 1
+                continue
             c = commits.get(oid)
             files = [f for f in git(args.ce, "show", "--name-only", "--format=", oid).splitlines() if f]
-            t, tl = tier_of(files, cfg["tiers"])
-            st = "EVAL" if oid in rev_commits else "NEW"
+            tier, tl = tier_of(files, cfg["tiers"])
             date = (c["date"] if c else git(args.ce, "show", "-s", "--format=%cI", oid).strip())[:10]
             title = c["title"] if c else git(args.ce, "show", "-s", "--format=%s", oid).strip()
             url = c["url"] if c else f"https://github.com/{repo}/commit/{oid}"
-            rows.append(f"| {ICON[st]} | [`{oid[:8]}`]({url}) | {date} | {cell(title)} | {len(files)} | {'' if t is None else t} {tl} |")
-            items.append((oid, st, repo, f"- {ICON[st]} commit [{repo}@{oid[:8]}]({url}): {cell(title, 120)} (tier {t})"))
-        lines += [f"### Commits on `{src['branch']}` not in the trunk ({len(missing)}, plus {merges} merge commits)", ""]
-        lines += (["| Status | Commit | Date | Title | Files | Tier |", "|---|---|---|---|---|---|"] + rows) if rows else ["None."]
-        lines.append("")
+            rows.append(f"| 🆕 new | [`{oid[:8]}`]({url}) | {date} | {cell(title)} | {len(files)} | {'' if tier is None else tier} {tl} |")
+            listed.append((oid, f"- 🆕 commit [{repo}@{oid[:8]}]({url}): {cell(title, 120)} (tier {tier})"))
+        lines += [f"### Commits on `{src['branch']}` not in the trunk: {len(rows)} to look at", "",
+                  f"Not listed: {counts_line(other)}; {merges} merge commits.", ""]
+        if rows:
+            lines += ["| | Commit | Date | Title | Files | Tier |", "|---|---|---|---|---|---|"] + rows + [""]
 
     out = pathlib.Path(args.out)
     text = "\n".join(lines).rstrip() + "\n"
@@ -188,17 +171,14 @@ def main():
     if args.new:
         ann_path = ROOT / "triage" / "announced.json"
         announced = set(json.loads(ann_path.read_text(encoding="utf-8"))) if ann_path.exists() else set()
-        fresh = [(k, s, repo, l) for k, s, repo, l in items if s in ("NEW", "UPDATED") and k not in announced]
-        pathlib.Path(args.new).write_text("\n".join(l for _, _, _, l in fresh) + ("\n" if fresh else ""), encoding="utf-8")
+        fresh = [(k, l) for k, l in listed if k not in announced]
+        pathlib.Path(args.new).write_text("".join(l + "\n" for _, l in fresh), encoding="utf-8")
         if fresh:
-            announced |= {k for k, _, _, _ in fresh}
+            announced |= {k for k, _ in fresh}
             ann_path.parent.mkdir(parents=True, exist_ok=True)
             ann_path.write_text(json.dumps(sorted(announced), indent=1) + "\n", encoding="utf-8", newline="\n")
         print(f"{len(fresh)} new item(s) to announce")
-    counts = {}
-    for _, s, _, _ in items:
-        counts[s] = counts.get(s, 0) + 1
-    print("inbox:", ", ".join(f"{k} {v}" for k, v in sorted(counts.items())))
+    print(f"inbox: {len(listed)} item(s) listed")
 
 
 if __name__ == "__main__":

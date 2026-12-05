@@ -6,7 +6,7 @@ This repository tells me what upstream ps3recomp has published that my trunk, [`
 
 - `data/`: raw archive written only by `scripts/collect.py`. Never edit by hand.
 - `INBOX.md`: written only by `scripts/inbox.py`. Never edit by hand; change the scripts or `config.json` instead.
-- `triage/reviewed.json`: the only file triage edits by hand (with the trunk's `docs/UPSTREAM_PRS.md`).
+- Verdicts are not kept here: they live in the trunk's `docs/upstream/triage.jsonl`.
 - `triage/announced.json`: written by `scripts/inbox.py --new` for the daily issue comment.
 
 ## Triaging the inbox
@@ -16,7 +16,7 @@ When asked to triage:
 1. Take the 🆕 and 🔁 items in `INBOX.md`. For each, read the whole diff (pull request) or the commit (and its neighbours: soyjxck's work comes as series of commits on `master`, often merged from topic branches; triage a series together).
 2. Judge against the trunk, not upstream: the trunk rewrote large parts (SPURS, the draw engine, presenters, lwcond, the fragment decompiler). Note what already exists in the trunk, what conflicts, and what would need porting.
 3. Give each item a value (what it fixes or speeds up, for which titles or platforms), a risk tier from the diff (the trunk's `.agents/skills/pr-review`; the inbox's tier is only a path-based hint) and an effort (merges cleanly, needs a port, needs a rewrite).
-4. Record the decision for sp00nznet pull requests in the trunk's `docs/UPSTREAM_PRS.md` (Merged / Rejected / Already covered / To evaluate, one-line reason), and add the item to `triage/reviewed.json` (pull request id with its current head, commit id, or release id) in the same change.
+4. Record each verdict as one line in the trunk's `docs/upstream/triage.jsonl` (a pull request with the head it was judged at; a soyjxck series as one `series` line listing its commit ids; `candidate` with a rank, `evaluate`, `watching`, `merged`, `covered` or `rejected`), then run `python tools/upstream_queue.py` there so `QUEUE.md` and `log/` follow. The next daily run drops triaged items from `INBOX.md`.
 5. Report a ranked list (value, tier, effort, recommendation). Porting starts only when I pick items.
 
 ## Porting
