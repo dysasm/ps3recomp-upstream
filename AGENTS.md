@@ -23,6 +23,10 @@ When asked to triage:
 
 Porting happens in the trunk, one item or one series at a time, following the trunk's `AGENTS.md` and `.agents/skills/pr-review/SKILL.md`: the checks of the item's tier, RPCS3 measurement for anything a title reads, a mutation check of every new test, and an in-game check for tiers 3-4 before the port's submodule pointer moves.
 
+## Source hygiene
+
+Every tracked fork in `config.json` must earn its keep. If a tracked fork consistently produces low-value, unverified, or repeatedly rejected commits/PRs that add no real value even after correction, drop it from `config.json` (and remove it from the trunk's `README.md` dropdown) rather than spending triage time on noise.
+
 ## Style
 
 One sentence or paragraph per line, no hard wraps. Public repository: no title names, title IDs, port-specific switches or personal paths.
