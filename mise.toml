@@ -3,3 +3,24 @@ python = "3.15"
 uv = "latest"
 ruff = "latest"
 ty = "latest"
+jactionlint = "latest"
+shellcheck = "latest"
+taplo = "latest"
+"github:github/gh-actions-lock" = { version = "latest", bin = "gh-actions-lock" }
+
+[tasks.lint]
+description = "Run ruff, ty, jactionlint, and taplo"
+run = """
+ruff check .
+ty check .
+jactionlint
+taplo check
+"""
+
+[tasks.test]
+description = "Run inbox unit tests"
+run = "python tests/test_inbox.py"
+
+[tasks.check]
+description = "Run all lint checks and unit tests"
+depends = ["lint", "test"]

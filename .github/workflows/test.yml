@@ -2,6 +2,7 @@ name: Test
 
 on:
   push:
+    branches: [main]
     paths:
       - "scripts/**"
       - "tests/**"
@@ -14,17 +15,18 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: "${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}"
+  cancel-in-progress: true
+
 jobs:
   test:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - uses: jdx/mise-action@v5
-      - name: Ruff
-        run: ruff check .
-      - name: ty
-        run: ty check .
-      - name: Unit tests
-        run: python tests/test_inbox.py
+      - name: Check
+        run: mise run check
