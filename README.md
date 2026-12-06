@@ -6,6 +6,10 @@ Daily archive of what the upstream ps3recomp repositories publish, and an inbox 
 |---|---|
 | [`sp00nznet/ps3recomp`](https://github.com/sp00nznet/ps3recomp) | pull requests, releases, commits on `master` |
 | [`soyjxck/ps3recomp`](https://github.com/soyjxck/ps3recomp) | pull requests, releases, commits on `master` (most of soyjxck's work lands as commits on `master`, not as pull requests) |
+| [`JonathanDC64/ps3recomp`](https://github.com/JonathanDC64/ps3recomp) | commits on `master` & releases since 2026-12-06 (D3D12/DLSS/HDR, SPU SIMD) |
+| [`tekulvw/ps3recomp`](https://github.com/tekulvw/ps3recomp) | commits on `main` & releases since 2026-12-06 (HLE/VFS/GCM/RUDP) |
+| [`mario910/ps3recomp`](https://github.com/mario910/ps3recomp) | commits on `master` & releases since 2026-12-06 (SPURS/SPU/RSX fixes) |
+| [`Ariq139/ps3recomp`](https://github.com/Ariq139/ps3recomp) | commits on `master` & releases since 2026-12-06 (SPURS JQ, SPU/GCM perf) |
 
 ## Layout
 

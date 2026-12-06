@@ -71,7 +71,17 @@ def gql(query, variables, tok, tries=5):
 
 def iso_minus(ts, days):
     t = dt.datetime.fromisoformat(ts) - dt.timedelta(days=days)
-    return t.strftime("%Y-%m-%dT%H:%M:%SZ")
+    return t.astimezone(dt.UTC).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def effective_since(watermark, floor, backfill=False):
+    """Return the ISO UTC start timestamp, never earlier than `floor` when set."""
+    if backfill or not watermark:
+        return floor
+    cand = iso_minus(watermark, 2)
+    if floor and dt.datetime.fromisoformat(cand) < dt.datetime.fromisoformat(floor):
+        return floor
+    return cand
 
 
 def load_jsonl(path):
@@ -197,30 +207,40 @@ def main():
         owner, name, branch = src["owner"], src["name"], src["branch"]
         if args.only and owner != args.only:
             continue
+        track = set(src.get("track") or ("pulls", "releases", "commits"))
+        floor = src.get("since")
         base = ROOT / "data" / owner
-        # Watermarks: the newest record already stored, minus a two-day overlap.
-        since_pr = since_c = None
-        if not args.backfill:
-            ups = [r["updated"] for p in (base / "pulls").glob("*.jsonl") for r in load_jsonl(p)]
-            dates = [r["date"] for p in (base / "commits").glob("*.jsonl") for r in load_jsonl(p)]
-            since_pr = iso_minus(max(ups), 2) if ups else None
-            since_c = iso_minus(max(dates), 2) if dates else None
+        # Watermarks: the newest record already stored minus a two-day overlap, clamped to `since`.
+        ups = [r["updated"] for p in (base / "pulls").glob("*.jsonl") for r in load_jsonl(p)] if "pulls" in track else []
+        dates = [r["date"] for p in (base / "commits").glob("*.jsonl") for r in load_jsonl(p)] if "commits" in track else []
+        since_pr = effective_since(max(ups) if ups else None, floor, args.backfill)
+        since_c = effective_since(max(dates) if dates else None, floor, args.backfill)
 
-        pulls = collect_pulls(owner, name, since_pr, tok)
-        n_p = upsert_partitioned(base / "pulls", pulls, lambda r: r["number"], lambda r: r["created"][:4],
-                                 lambda r: r["number"])
-        rels = collect_releases(owner, name, tok)
-        rel_rows = {r["id"]: r for r in load_jsonl(base / "releases.jsonl")}
-        n_r_new = sum(1 for r in rels if r["id"] not in rel_rows)
-        n_r_upd = sum(1 for r in rels if r["id"] in rel_rows and rel_rows[r["id"]] != r)
-        rel_rows.update({r["id"]: r for r in rels})
-        write_jsonl(base / "releases.jsonl", sorted(rel_rows.values(), key=lambda r: (r["created"], r["tag"])))
-        commits = collect_commits(owner, name, branch, since_c, tok)
-        n_c = upsert_partitioned(base / "commits", commits, lambda r: r["id"], lambda r: r["date"][:4],
-                                 lambda r: (r["date"], r["id"]))
+        parts = []
+        if "pulls" in track:
+            pulls = collect_pulls(owner, name, since_pr, tok)
+            n_p = upsert_partitioned(base / "pulls", pulls, lambda r: r["number"], lambda r: r["created"][:4],
+                                     lambda r: r["number"])
+            parts.append(f"pulls {len(pulls)} read, {n_p[0]} new, {n_p[1]} updated")
+        if "releases" in track:
+            rels = collect_releases(owner, name, tok)
+            if floor:
+                floor_dt = dt.datetime.fromisoformat(floor)
+                rels = [r for r in rels if dt.datetime.fromisoformat(r["published"] or r["created"]) >= floor_dt]
+            rel_rows = {r["id"]: r for r in load_jsonl(base / "releases.jsonl")}
+            n_r_new = sum(1 for r in rels if r["id"] not in rel_rows)
+            n_r_upd = sum(1 for r in rels if r["id"] in rel_rows and rel_rows[r["id"]] != r)
+            rel_rows.update({r["id"]: r for r in rels})
+            if rel_rows:
+                write_jsonl(base / "releases.jsonl", sorted(rel_rows.values(), key=lambda r: (r["created"], r["tag"])))
+            parts.append(f"releases {len(rels)} read, {n_r_new} new, {n_r_upd} updated")
+        if "commits" in track:
+            commits = collect_commits(owner, name, branch, since_c, tok)
+            n_c = upsert_partitioned(base / "commits", commits, lambda r: r["id"], lambda r: r["date"][:4],
+                                     lambda r: (r["date"], r["id"]))
+            parts.append(f"commits {len(commits)} read, {n_c[0]} new, {n_c[1]} updated")
 
-        print(f"{owner}/{name}: pulls {len(pulls)} read, {n_p[0]} new, {n_p[1]} updated; "
-              f"releases {len(rels)} read, {n_r_new} new, {n_r_upd} updated; commits {len(commits)} read, {n_c[0]} new, {n_c[1]} updated")
+        print(f"{owner}/{name}: " + "; ".join(parts))
 
 
 if __name__ == "__main__":

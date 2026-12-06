@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Unit tests for scripts/inbox.py, scripts/collect.py, and config.json."""
+import datetime as dt
 import json
 import pathlib
 import sys
@@ -80,8 +81,28 @@ def test_upsert_partitioned():
         assert collect.load_jsonl(base / "2026.jsonl")[1]["title"] == "b2"
 
 
+def test_since_floor():
+    floor = "2026-12-06T02:00:00Z"
+    floor_dt = dt.datetime.fromisoformat(floor)
+
+    # Timezone-aware comparisons: 2026-12-05T20:30:00-05:00 == 2026-12-06T01:30:00Z (before floor)
+    assert inbox.before_floor("2026-12-05T20:30:00-05:00", floor_dt) is True
+    # 2026-12-05T21:30:00-05:00 == 2026-12-06T02:30:00Z (at/after floor)
+    assert inbox.before_floor("2026-12-05T21:30:00-05:00", floor_dt) is False
+    assert inbox.before_floor(floor, floor_dt) is False
+    assert inbox.before_floor("2025-01-01T00:00:00Z", None) is False
+
+    # collect.effective_since clamps watermark - 2d so it never predates `since`.
+    assert collect.effective_since(None, floor) == floor
+    assert collect.effective_since("2026-12-06T12:00:00Z", floor) == floor
+    assert collect.effective_since("2026-12-10T12:00:00Z", floor) == "2026-12-08T12:00:00Z"
+    assert collect.effective_since("2026-12-10T12:00:00Z", floor, backfill=True) == floor
+    assert collect.effective_since(None, None) is None
+
+
 if __name__ == "__main__":
     test_tiers()
     test_classify_pr()
     test_upsert_partitioned()
+    test_since_floor()
     print("PASS")

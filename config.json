@@ -10,6 +10,34 @@
       "owner": "soyjxck",
       "name": "ps3recomp",
       "branch": "master"
+    },
+    {
+      "owner": "JonathanDC64",
+      "name": "ps3recomp",
+      "branch": "master",
+      "since": "2026-12-06T02:00:00Z",
+      "track": ["commits", "releases"]
+    },
+    {
+      "owner": "tekulvw",
+      "name": "ps3recomp",
+      "branch": "main",
+      "since": "2026-12-06T02:00:00Z",
+      "track": ["commits", "releases"]
+    },
+    {
+      "owner": "mario910",
+      "name": "ps3recomp",
+      "branch": "master",
+      "since": "2026-12-06T02:00:00Z",
+      "track": ["commits", "releases"]
+    },
+    {
+      "owner": "Ariq139",
+      "name": "ps3recomp",
+      "branch": "master",
+      "since": "2026-12-06T02:00:00Z",
+      "track": ["commits", "releases"]
     }
   ],
   "tiers_note": "First matching rule wins, so specific rules come first; a file no rule matches counts as tier 2. A change's tier is the highest among its files.",

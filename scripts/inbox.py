@@ -24,6 +24,7 @@ Python 3.9+, standard library only.
 """
 import argparse
 import collections
+import datetime as dt
 import fnmatch
 import json
 import pathlib
@@ -49,11 +50,21 @@ def load_trunk_commits(ce):
     return set(git(ce, "rev-list", "HEAD").split())
 
 
-def load_missing_commits(ce, ref):
+def before_floor(iso_ts, floor_dt):
+    """True when iso_ts is strictly earlier than floor_dt (timezone-aware comparison)."""
+    if floor_dt is None or not iso_ts:
+        return False
+    return dt.datetime.fromisoformat(iso_ts) < floor_dt
+
+
+def load_missing_commits(ce, ref, since=None):
     """Return [(oid, iso_date, title, [files...]), ...] for non-merge commits in ref ^HEAD."""
     # Use NUL-delimited records so commit titles and paths never collide with separators.
-    raw = git(ce, "log", "--no-merges", "--name-only", "-z",
-              "--format=%x1e%H%x00%cI%x00%s%x00", ref, "^HEAD")
+    cmd = ["log", "--no-merges", "--name-only", "-z", "--format=%x1e%H%x00%cI%x00%s%x00"]
+    if since:
+        cmd.append(f"--since={since}")
+    cmd += [ref, "^HEAD"]
+    raw = git(ce, *cmd)
     out = []
     for rec in raw.split("\x1e"):
         if not rec:
@@ -139,64 +150,82 @@ def main():
     for src in cfg["sources"]:
         owner, name = src["owner"], src["name"]
         repo = f"{owner}/{name}"
+        track = set(src.get("track") or ("pulls", "releases", "commits"))
+        floor = src.get("since")
+        floor_dt = dt.datetime.fromisoformat(floor) if floor else None
         base = ROOT / "data" / owner
-        pulls = load_jsonl_dir(base / "pulls")
-        commits = {c["id"]: c for c in load_jsonl_dir(base / "commits")}
+        pulls = load_jsonl_dir(base / "pulls") if "pulls" in track else []
+        commits = {c["id"]: c for c in load_jsonl_dir(base / "commits")} if "commits" in track else {}
         rel_path = base / "releases.jsonl"
-        rels = [json.loads(line) for line in rel_path.read_text(encoding="utf-8").splitlines() if line.strip()] if rel_path.exists() else []
-        lines += [f"## {repo}", ""]
+        rels = [json.loads(line) for line in rel_path.read_text(encoding="utf-8").splitlines() if line.strip()] if ("releases" in track and rel_path.exists()) else []
+        heading = f"## {repo}" + (f" (since {floor[:10]})" if floor else "")
+        lines += [heading, ""]
         src_bullets = []
 
         # Pull requests.
-        rows, other = [], collections.Counter()
-        for p in sorted(pulls, key=lambda r: r["updated"], reverse=True):
-            st, bucket = classify_pr(p, triage.get(p["id"]), trunk_commits)
-            if st is None:
-                other[bucket] += 1
-                continue
-            tier, tl = tier_of([f[0] for f in p["files"]], cfg["tiers"])
-            rows.append(f"| {st} | [#{p['number']}]({p['url']}) | {p['updated'][:10]} | {'draft' if p['draft'] else ''} | "
-                        f"{cell(p['author'], 20)} | {cell(p['title'])} | +{p['additions']}/-{p['deletions']}, {p['changed_files']} files | "
-                        f"{'' if tier is None else tier} {tl}{' (files truncated)' if p['files_truncated'] else ''} |")
-            src_bullets.append(f"- {st} PR [{repo}#{p['number']}]({p['url']}): {cell(p['title'], 120)} (tier {tier})")
-        lines += [f"### Pull requests: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
-        if rows:
-            lines += ["| | PR | Updated | Draft | Author | Title | Size | Tier |", "|---|---|---|---|---|---|---|---|", *rows, ""]
+        if "pulls" in track:
+            rows, other = [], collections.Counter()
+            for p in sorted(pulls, key=lambda r: r["updated"], reverse=True):
+                if before_floor(p["updated"], floor_dt):
+                    other[f"before {floor[:10]}"] += 1
+                    continue
+                st, bucket = classify_pr(p, triage.get(p["id"]), trunk_commits)
+                if st is None:
+                    other[bucket] += 1
+                    continue
+                tier, tl = tier_of([f[0] for f in p["files"]], cfg["tiers"])
+                rows.append(f"| {st} | [#{p['number']}]({p['url']}) | {p['updated'][:10]} | {'draft' if p['draft'] else ''} | "
+                            f"{cell(p['author'], 20)} | {cell(p['title'])} | +{p['additions']}/-{p['deletions']}, {p['changed_files']} files | "
+                            f"{'' if tier is None else tier} {tl}{' (files truncated)' if p['files_truncated'] else ''} |")
+                src_bullets.append(f"- {st} PR [{repo}#{p['number']}]({p['url']}): {cell(p['title'], 120)} (tier {tier})")
+            lines += [f"### Pull requests: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
+            if rows:
+                lines += ["| | PR | Updated | Draft | Author | Title | Size | Tier |", "|---|---|---|---|---|---|---|---|", *rows, ""]
 
         # Releases.
-        rows, other = [], collections.Counter()
-        for r in sorted(rels, key=lambda r: r["created"], reverse=True):
-            if r["id"] in triage:
-                other["triaged: " + triage[r["id"]]["verdict"]] += 1
-            elif r.get("commit") in trunk_commits:
-                other["in trunk"] += 1
-            else:
-                rows.append(f"| 🆕 new | [{cell(r['tag'], 30)}]({r['url']}) | {(r['published'] or r['created'])[:10]} | {cell(r['name'], 60)} |")
-                src_bullets.append(f"- 🆕 release [{repo} {r['tag']}]({r['url']}): {cell(r['name'], 100)}")
-        lines += [f"### Releases: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
-        if rows:
-            lines += ["| | Tag | Date | Name |", "|---|---|---|---|", *rows, ""]
+        if "releases" in track:
+            rows, other = [], collections.Counter()
+            for r in sorted(rels, key=lambda r: r["created"], reverse=True):
+                if before_floor(r["published"] or r["created"], floor_dt):
+                    other[f"before {floor[:10]}"] += 1
+                    continue
+                if r["id"] in triage:
+                    other["triaged: " + triage[r["id"]]["verdict"]] += 1
+                elif r.get("commit") in trunk_commits:
+                    other["in trunk"] += 1
+                else:
+                    rows.append(f"| 🆕 new | [{cell(r['tag'], 30)}]({r['url']}) | {(r['published'] or r['created'])[:10]} | {cell(r['name'], 60)} |")
+                    src_bullets.append(f"- 🆕 release [{repo} {r['tag']}]({r['url']}): {cell(r['name'], 100)}")
+            lines += [f"### Releases: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
+            if rows:
+                lines += ["| | Tag | Date | Name |", "|---|---|---|---|", *rows, ""]
 
         # Commits on the default branch that the trunk does not have.
-        ref = refs.get(owner, f"refs/upstream/{owner}")
-        missing = load_missing_commits(args.ce, ref)
-        merges = git(args.ce, "rev-list", "--merges", "--count", ref, "^HEAD").strip() or "0"
-        rows, other = [], collections.Counter()
-        for oid, git_date, git_title, files in missing:
-            if oid in triaged_commits:
-                other["triaged: " + triaged_commits[oid]["verdict"]] += 1
-                continue
-            c = commits.get(oid)
-            tier, tl = tier_of(files, cfg["tiers"])
-            date = (c["date"] if c else git_date)[:10]
-            title = c["title"] if c else git_title
-            url = c["url"] if c else f"https://github.com/{repo}/commit/{oid}"
-            rows.append(f"| 🆕 new | [`{oid[:8]}`]({url}) | {date} | {cell(title)} | {len(files)} | {'' if tier is None else tier} {tl} |")
-            src_bullets.append(f"- 🆕 commit [{repo}@{oid[:8]}]({url}): {cell(title, 120)} (tier {tier})")
-        lines += [f"### Commits on `{src['branch']}` not in the trunk: {len(rows)} to look at", "",
-                  f"Not listed: {counts_line(other)}; {merges} merge commits.", ""]
-        if rows:
-            lines += ["| | Commit | Date | Title | Files | Tier |", "|---|---|---|---|---|---|", *rows, ""]
+        if "commits" in track:
+            ref = refs.get(owner, f"refs/upstream/{owner}")
+            missing = load_missing_commits(args.ce, ref, since=floor)
+            merges_cmd = ["rev-list", "--merges", "--count"] + ([f"--since={floor}"] if floor else []) + [ref, "^HEAD"]
+            merges = git(args.ce, *merges_cmd).strip() or "0"
+            rows, other = [], collections.Counter()
+            for oid, git_date, git_title, files in missing:
+                c = commits.get(oid)
+                iso_date = c["date"] if c else git_date
+                if before_floor(iso_date, floor_dt):
+                    other[f"before {floor[:10]}"] += 1
+                    continue
+                if oid in triaged_commits:
+                    other["triaged: " + triaged_commits[oid]["verdict"]] += 1
+                    continue
+                tier, tl = tier_of(files, cfg["tiers"])
+                date = iso_date[:10]
+                title = c["title"] if c else git_title
+                url = c["url"] if c else f"https://github.com/{repo}/commit/{oid}"
+                rows.append(f"| 🆕 new | [`{oid[:8]}`]({url}) | {date} | {cell(title)} | {len(files)} | {'' if tier is None else tier} {tl} |")
+                src_bullets.append(f"- 🆕 commit [{repo}@{oid[:8]}]({url}): {cell(title, 120)} (tier {tier})")
+            lines += [f"### Commits on `{src['branch']}` not in the trunk: {len(rows)} to look at", "",
+                      f"Not listed: {counts_line(other)}; {merges} merge commits.", ""]
+            if rows:
+                lines += ["| | Commit | Date | Title | Files | Tier |", "|---|---|---|---|---|---|", *rows, ""]
 
         total_listed += len(src_bullets)
         if src_bullets:
