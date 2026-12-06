@@ -1,5 +1,7 @@
 # ps3recomp-upstream
 
+[![Collect](https://github.com/dysasm/ps3recomp-upstream/actions/workflows/collect.yml/badge.svg)](https://github.com/dysasm/ps3recomp-upstream/actions/workflows/collect.yml) [![Test](https://github.com/dysasm/ps3recomp-upstream/actions/workflows/test.yml/badge.svg)](https://github.com/dysasm/ps3recomp-upstream/actions/workflows/test.yml) [![Actions lockfile](https://github.com/dysasm/ps3recomp-upstream/actions/workflows/actions-lock.yml/badge.svg)](https://github.com/dysasm/ps3recomp-upstream/actions/workflows/actions-lock.yml)
+
 Daily archive of what the upstream ps3recomp repositories publish, and an inbox of what my trunk [`dysasm/ps3recomp-ce`](https://github.com/dysasm/ps3recomp-ce) has not taken or triaged yet.
 
 | Source | What is collected |
