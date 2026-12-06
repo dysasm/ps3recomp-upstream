@@ -66,18 +66,18 @@ def gql(query, variables, tok, tries=5):
                 continue
             raise SystemExit("GraphQL error: " + msg)
         return out["data"]
-    raise SystemExit("GraphQL: giving up after %d tries" % tries)
+    raise SystemExit(f"GraphQL: giving up after {tries} tries")
 
 
 def iso_minus(ts, days):
-    t = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")) - dt.timedelta(days=days)
+    t = dt.datetime.fromisoformat(ts) - dt.timedelta(days=days)
     return t.strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def load_jsonl(path):
     if not path.exists():
         return []
-    return [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
 def write_jsonl(path, rows):
@@ -118,7 +118,7 @@ def pr_record(owner, name, n):
         "head_ref": n["headRefName"], "head": n["headRefOid"],
         "merge_commit": (n.get("mergeCommit") or {}).get("oid"),
         "additions": n["additions"], "deletions": n["deletions"], "changed_files": n["changedFiles"],
-        "commits": n["commits"]["totalCount"], "labels": [l["name"] for l in n["labels"]["nodes"]],
+        "commits": n["commits"]["totalCount"], "labels": [lbl["name"] for lbl in n["labels"]["nodes"]],
         "files": [[f["path"], f["additions"], f["deletions"]] for f in n["files"]["nodes"]],
         "files_truncated": n["changedFiles"] > len(n["files"]["nodes"]),
         "body": (n.get("body") or "").replace("\r\n", "\n"),

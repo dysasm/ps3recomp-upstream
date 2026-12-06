@@ -6,6 +6,8 @@ on:
       - "scripts/**"
       - "tests/**"
       - "config.json"
+      - "mise.toml"
+      - "pyproject.toml"
       - ".github/workflows/**"
   pull_request:
 
@@ -19,4 +21,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - run: python3 tests/test_inbox.py
+      - uses: jdx/mise-action@v5
+      - name: Ruff
+        run: ruff check .
+      - name: ty
+        run: ty check .
+      - name: Unit tests
+        run: python tests/test_inbox.py

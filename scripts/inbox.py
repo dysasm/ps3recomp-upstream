@@ -36,7 +36,7 @@ OPEN_VERDICTS = frozenset({"candidate", "evaluate", "watching"})
 def load_jsonl_dir(d):
     rows = []
     for p in sorted(d.glob("*.jsonl")):
-        rows += [json.loads(l) for l in p.read_text(encoding="utf-8").splitlines() if l.strip()]
+        rows += [json.loads(line) for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
     return rows
 
 
@@ -91,13 +91,13 @@ def classify_pr(p, triage_entry, trunk_commits):
 def tier_of(paths, tiers):
     best, label = None, "no files"
     for p in paths:
-        t, l = 2, "runtime (unmatched)"
+        t, lbl = 2, "runtime (unmatched)"
         for rule in tiers:   # first matching rule wins (config.json lists specific rules first)
             if any(fnmatch.fnmatch(p, g) for g in rule["globs"]):
-                t, l = rule["tier"], rule["label"]
+                t, lbl = rule["tier"], rule["label"]
                 break
         if best is None or t > best:
-            best, label = t, l
+            best, label = t, lbl
     return best, label
 
 
@@ -143,7 +143,7 @@ def main():
         pulls = load_jsonl_dir(base / "pulls")
         commits = {c["id"]: c for c in load_jsonl_dir(base / "commits")}
         rel_path = base / "releases.jsonl"
-        rels = [json.loads(l) for l in rel_path.read_text(encoding="utf-8").splitlines() if l.strip()] if rel_path.exists() else []
+        rels = [json.loads(line) for line in rel_path.read_text(encoding="utf-8").splitlines() if line.strip()] if rel_path.exists() else []
         lines += [f"## {repo}", ""]
         src_bullets = []
 
@@ -156,12 +156,12 @@ def main():
                 continue
             tier, tl = tier_of([f[0] for f in p["files"]], cfg["tiers"])
             rows.append(f"| {st} | [#{p['number']}]({p['url']}) | {p['updated'][:10]} | {'draft' if p['draft'] else ''} | "
-                        f"{cell(p['author'], 20)} | {cell(p['title'])} | +{p['additions']}/−{p['deletions']}, {p['changed_files']} files | "
+                        f"{cell(p['author'], 20)} | {cell(p['title'])} | +{p['additions']}/-{p['deletions']}, {p['changed_files']} files | "
                         f"{'' if tier is None else tier} {tl}{' (files truncated)' if p['files_truncated'] else ''} |")
             src_bullets.append(f"- {st} PR [{repo}#{p['number']}]({p['url']}): {cell(p['title'], 120)} (tier {tier})")
         lines += [f"### Pull requests: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
         if rows:
-            lines += ["| | PR | Updated | Draft | Author | Title | Size | Tier |", "|---|---|---|---|---|---|---|---|"] + rows + [""]
+            lines += ["| | PR | Updated | Draft | Author | Title | Size | Tier |", "|---|---|---|---|---|---|---|---|", *rows, ""]
 
         # Releases.
         rows, other = [], collections.Counter()
@@ -175,7 +175,7 @@ def main():
                 src_bullets.append(f"- 🆕 release [{repo} {r['tag']}]({r['url']}): {cell(r['name'], 100)}")
         lines += [f"### Releases: {len(rows)} to look at", "", f"Not listed: {counts_line(other)}.", ""]
         if rows:
-            lines += ["| | Tag | Date | Name |", "|---|---|---|---|"] + rows + [""]
+            lines += ["| | Tag | Date | Name |", "|---|---|---|---|", *rows, ""]
 
         # Commits on the default branch that the trunk does not have.
         ref = refs.get(owner, f"refs/upstream/{owner}")
@@ -196,11 +196,11 @@ def main():
         lines += [f"### Commits on `{src['branch']}` not in the trunk: {len(rows)} to look at", "",
                   f"Not listed: {counts_line(other)}; {merges} merge commits.", ""]
         if rows:
-            lines += ["| | Commit | Date | Title | Files | Tier |", "|---|---|---|---|---|---|"] + rows + [""]
+            lines += ["| | Commit | Date | Title | Files | Tier |", "|---|---|---|---|---|---|", *rows, ""]
 
         total_listed += len(src_bullets)
         if src_bullets:
-            summary_lines += [f"#### {repo} ({len(src_bullets)})", ""] + src_bullets + [""]
+            summary_lines += [f"#### {repo} ({len(src_bullets)})", "", *src_bullets, ""]
 
     out = pathlib.Path(args.out)
     text = "\n".join(lines).rstrip() + "\n"

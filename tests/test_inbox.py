@@ -8,7 +8,7 @@ import tempfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import collect  # noqa: E402
-import inbox    # noqa: E402
+import inbox  # noqa: E402
 
 
 def test_tiers():

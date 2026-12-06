@@ -1,0 +1,9 @@
+[tool.ruff]
+target-version = "py315"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "FURB", "RUF"]
+ignore = ["E501", "E701", "E702"]
+
+[tool.ty.environment]
+extra-paths = ["scripts"]
