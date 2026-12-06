@@ -1,6 +1,6 @@
 # Upstream inbox
 
-What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps3recomp, mario910/ps3recomp, Ariq139/ps3recomp` have that `dysasm/ps3recomp-ce` (at `aecf6bba`) has neither taken nor triaged. Generated daily by `scripts/inbox.py`; do not edit. Verdicts live in the trunk's `docs/upstream/triage.jsonl`, open work in its `docs/upstream/QUEUE.md`. Triage rules: [AGENTS.md](AGENTS.md).
+What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps3recomp, mario910/ps3recomp, Ariq139/ps3recomp` have that `dysasm/ps3recomp-ce` (at `e597fea3`) has neither taken nor triaged. Generated daily by `scripts/inbox.py`; do not edit. Verdicts live in the trunk's `docs/upstream/triage.jsonl`, open work in its `docs/upstream/QUEUE.md`. Triage rules: [AGENTS.md](AGENTS.md).
 
 🆕 new · 🔁 updated, closed, merged, or landed in trunk since its verdict. Tier: a hint from the files touched (0 docs/tests … 4 SPU/SPURS/threads; the trunk's `.agents/skills/pr-review` has the real tiers).
 
@@ -8,7 +8,7 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ### Pull requests: 0 to look at
 
-Not listed: 620 in trunk, 142 closed upstream, untriaged, 31 triaged: evaluate, 31 triaged: merged, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
+Not listed: 620 in trunk, 142 closed upstream, untriaged, 35 triaged: merged, 27 triaged: evaluate, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
 
 ### Releases: 0 to look at
 
@@ -30,7 +30,7 @@ Not listed: none.
 
 ### Commits on `master` not in the trunk: 0 to look at
 
-Not listed: 39 triaged: candidate, 31 triaged: evaluate, 16 triaged: rejected, 14 triaged: merged, 6 triaged: covered; 20 merge commits.
+Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 20 merge commits.
 
 ## JonathanDC64/ps3recomp (since 2026-11-21)
 
@@ -43,12 +43,14 @@ Not listed: none.
 | 🆕 new | [des-0.14.0-11](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-11) | 2026-11-28 | ps3recomp des-0.14.0-11 |
 | 🆕 new | [des-0.14.0-10](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-10) | 2026-11-26 | ps3recomp des-0.14.0-10 |
 
-### Commits on `master` not in the trunk: 225 to look at
+### Commits on `master` not in the trunk: 237 to look at
 
-Not listed: none; 117 merge commits.
+Not listed: none; 128 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`fd106d74`](https://github.com/JonathanDC64/ps3recomp/commit/fd106d74cae36feb07050c6748b7fdd82dc6f2ab) | 2026-12-05 | rsxcore: Streamline's start on its thread reads no knob, and says why… | 1 | 2 renderer/runtime |
+| 🆕 new | [`a01da720`](https://github.com/JonathanDC64/ps3recomp/commit/a01da7205238c1a6375dfbd7aa226bea77d83838) | 2026-12-05 | rsxcore: DLSS's start (and Streamline's) on a thread that begins when… | 5 | 2 renderer/runtime |
 | 🆕 new | [`1dc344b6`](https://github.com/JonathanDC64/ps3recomp/commit/1dc344b6accfc383e6eb43a4eb45f543defda83b) | 2026-12-05 | rsxcore RSX_UPSCALE: no DLSS or FSR call in the batch after a window … | 7 | 2 renderer/runtime |
 | 🆕 new | [`a7e70feb`](https://github.com/JonathanDC64/ps3recomp/commit/a7e70feb13ab32fd3d18fe062024b60086c7015a) | 2026-12-05 | test_rsx_fg_auto: the HUD-less picture's source rule and its value ag… | 1 | 0 docs/tests/CI |
 | 🆕 new | [`74bd0739`](https://github.com/JonathanDC64/ps3recomp/commit/74bd0739e40cd17570da6efb88e2568e78fdec46) | 2026-12-05 | rsxcore RSX_FG with HDR: the HUD-less picture is made (FP16 split tar… | 4 | 2 renderer/runtime |
@@ -56,9 +58,14 @@ Not listed: none; 117 merge commits.
 | 🆕 new | [`1d5ff572`](https://github.com/JonathanDC64/ps3recomp/commit/1d5ff5725e1a73ad4dbd82a999a3480deee67f68) | 2026-12-05 | rsxcore RSX_DLSS_LDR: knob for what colour an RGBA8 scene gives DLSS … | 3 | 2 renderer/runtime |
 | 🆕 new | [`7fa82337`](https://github.com/JonathanDC64/ps3recomp/commit/7fa82337dc511fb8d2301f5b93ca9483885daa8d) | 2026-12-05 | rsxcore RSX_UI_RES: the display copy after a split no longer keeps th… | 2 | 2 renderer/runtime |
 | 🆕 new | [`6d4cfa5c`](https://github.com/JonathanDC64/ps3recomp/commit/6d4cfa5c94bf2e0a462304cc9375ac3a4a805c68) | 2026-12-05 | rsxcore RSX_FG_LOG: DLSS frame generation says what its inputs are (t… | 1 | 2 renderer/runtime |
+| 🆕 new | [`d00298d2`](https://github.com/JonathanDC64/ps3recomp/commit/d00298d22d79884122b2eb96a7a77325e7e6d38e) | 2026-12-05 | RSX_SHARPEN: the strength blends towards the clamped full push, so th… | 1 | 2 renderer/runtime |
 | 🆕 new | [`46678cf6`](https://github.com/JonathanDC64/ps3recomp/commit/46678cf6858cad362c957c56704ae918669add32) | 2026-12-05 | UI split: a deferred scene needs frame-sized targets; log the target … | 1 | 2 renderer/runtime |
+| 🆕 new | [`90241483`](https://github.com/JonathanDC64/ps3recomp/commit/90241483dbacee086dbf37e827e87e3ff0c6a2f8) | 2026-12-05 | RSX_SHARPEN: the output never passes the lowest or highest value of t… | 1 | 2 renderer/runtime |
 | 🆕 new | [`3debafa0`](https://github.com/JonathanDC64/ps3recomp/commit/3debafa072ccf524b5ca59cb4a03434aae027383) | 2026-12-05 | rsxcore RSX_MV_REACH: on by default (0 turns it off); a gap under 1.1… | 4 | 2 renderer/runtime |
 | 🆕 new | [`a1a1e974`](https://github.com/JonathanDC64/ps3recomp/commit/a1a1e974599469c7ebe1d0f05d1c63303623bcc0) | 2026-12-05 | rsxcore RSX_UI_RES: a menu frame with heads drawn into small targets … | 2 | 2 renderer/runtime |
+| 🆕 new | [`57743a0d`](https://github.com/JonathanDC64/ps3recomp/commit/57743a0d4203f6aae3c3d1b1dc6f641d44f8311d) | 2026-12-05 | rsxcore rsxc_up_rules.h review fixes: DLSS's 33% floor is one rule (u… | 4 | 2 renderer/runtime |
+| 🆕 new | [`7f3aa304`](https://github.com/JonathanDC64/ps3recomp/commit/7f3aa304593cc9be93df673a24d3b82ea941582d) | 2026-12-05 | rsxcore: rsxc_up_rule_fg_why, the frame generation rules for a menu's… | 3 | 2 renderer/runtime |
+| 🆕 new | [`f4be9767`](https://github.com/JonathanDC64/ps3recomp/commit/f4be9767ab5807f5ea102b26689b47f16d9477a9) | 2026-12-05 | rsxcore: rsxc_up_rules.h, the upscaler and frame generation rules in … | 7 | 2 renderer/runtime |
 | 🆕 new | [`389b97b8`](https://github.com/JonathanDC64/ps3recomp/commit/389b97b8febe67d815a04daa0d10346b4f89cdd3) | 2026-12-05 | rsxcore RSX_FG_REFLEX: the "Off in the settings" line is not said twi… | 1 | 2 renderer/runtime |
 | 🆕 new | [`b8a4d938`](https://github.com/JonathanDC64/ps3recomp/commit/b8a4d938095bb23512982a3078be6e571e7ca45b) | 2026-12-05 | rsxcore RSX_FG_REFLEX=0: the menu's Off; DLSS frame generation keeps … | 1 | 2 renderer/runtime |
 | 🆕 new | [`d24259bc`](https://github.com/JonathanDC64/ps3recomp/commit/d24259bc209427c234d5c3dc0f60a9d97bc37f11) | 2026-12-05 | pad_bg_start.h: wrap a comment line | 1 | 3 values a title reads |
@@ -75,7 +82,12 @@ Not listed: none; 117 merge commits.
 | 🆕 new | [`7b9c3019`](https://github.com/JonathanDC64/ps3recomp/commit/7b9c301900e66dddda9cd1d5b57edad2ecaba190) | 2026-12-05 | rsxcore RSX_JITTER_FLIP: a second scene batch in one guest flip keeps… | 2 | 2 renderer/runtime |
 | 🆕 new | [`87d10c2e`](https://github.com/JonathanDC64/ps3recomp/commit/87d10c2e376bf9d3ccd67e2bcce3e68c078777cf) | 2026-12-05 | rsxcore RSX_MV_REACH: the pairing guard's reach as a speed (5 m a 60t… | 4 | 2 renderer/runtime |
 | 🆕 new | [`256555bc`](https://github.com/JonathanDC64/ps3recomp/commit/256555bc856c5c8ccf36d72b270f7394d934144c) | 2026-12-05 | rsx_replay: RSX_REPLAY_HZ=<n> holds each frame to 1/n s (a capped fra… | 1 | 0 docs/tests/CI |
+| 🆕 new | [`4fbdb626`](https://github.com/JonathanDC64/ps3recomp/commit/4fbdb62615f77560ed2f41a0cfed9d5e54436f65) | 2026-12-05 | RSX_SHARPEN: a pixel with nothing to push, or a light past the squeez… | 1 | 2 renderer/runtime |
+| 🆕 new | [`b8fcd7ee`](https://github.com/JonathanDC64/ps3recomp/commit/b8fcd7eef54e2b334c8e85947a3a9ddaf40db3a8) | 2026-12-05 | RSX_SHARPEN: stronger, and a reach that sees an upscaled picture's so… | 1 | 2 renderer/runtime |
 | 🆕 new | [`d754bc28`](https://github.com/JonathanDC64/ps3recomp/commit/d754bc28f8439fb75a37ae42047b2416133e9b21) | 2026-12-05 | rsxcore RSX_FG: FSR 3.1 frame generation takes TAA, FSR and DLSS inpu… | 5 | 2 renderer/runtime |
+| 🆕 new | [`2a4d4183`](https://github.com/JonathanDC64/ps3recomp/commit/2a4d4183a4acef51afb4046178e811d466964461) | 2026-12-05 | RSX_SHARPEN review fixes: engines sharpen when the pass will not, own… | 8 | 2 renderer/runtime |
+| 🆕 new | [`ddd38a42`](https://github.com/JonathanDC64/ps3recomp/commit/ddd38a42a769e6d9822b15cab970b244d8e277ef) | 2026-12-05 | rsxcore: rsxc_up_why / rsxc_up_why_text, why FSR 3.1 or DLSS is not r… | 6 | 2 renderer/runtime |
+| 🆕 new | [`259c57d9`](https://github.com/JonathanDC64/ps3recomp/commit/259c57d9ce9642f425339cba53898b49fe259132) | 2026-12-05 | rsxcore: RSX_SHARPEN, a sharpening pass after the upscaler or AA engine | 8 | 2 renderer/runtime |
 | 🆕 new | [`b29603df`](https://github.com/JonathanDC64/ps3recomp/commit/b29603df936e676ba14dfc543bb34e7efdb71d48) | 2026-12-04 | rsxcore RSX_FG: the counter says "menu open" when the F1 menu opens w… | 2 | 2 renderer/runtime |
 | 🆕 new | [`bed874ee`](https://github.com/JonathanDC64/ps3recomp/commit/bed874ee83d03ff34a840bfd6b2e1edacbbb63d6) | 2026-12-04 | rsxcore RSX_MV: the rate-scaled camera cut only for a move that conti… | 5 | 2 renderer/runtime |
 | 🆕 new | [`1363033a`](https://github.com/JonathanDC64/ps3recomp/commit/1363033aa898e9036f9582673f42cab3b2bd9726) | 2026-12-04 | rsxcore RSX_MV: the camera cut is a rate, not a step (25 degrees / 2 … | 1 | 2 renderer/runtime |
