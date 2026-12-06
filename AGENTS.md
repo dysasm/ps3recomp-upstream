@@ -7,7 +7,7 @@ This repository tells me what upstream ps3recomp has published that my trunk, [`
 - `data/`: raw archive written only by `scripts/collect.py`. Never edit by hand.
 - `INBOX.md`: written only by `scripts/inbox.py`. Never edit by hand; change the scripts or `config.json` instead.
 - Verdicts are not kept here: they live in the trunk's `docs/upstream/triage.jsonl`.
-- `triage/announced.json`: written by `scripts/inbox.py --new` for the daily issue comment.
+- No automatic issue comments: the daily workflow writes `INBOX.md` and its GitHub Actions step summary only.
 
 ## Triaging the inbox
 

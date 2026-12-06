@@ -193,7 +193,6 @@ def main():
     args = ap.parse_args()
     cfg = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
     tok = token()
-    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     for src in cfg["sources"]:
         owner, name, branch = src["owner"], src["name"], src["branch"]
         if args.only and owner != args.only:
@@ -213,6 +212,7 @@ def main():
         rels = collect_releases(owner, name, tok)
         rel_rows = {r["id"]: r for r in load_jsonl(base / "releases.jsonl")}
         n_r_new = sum(1 for r in rels if r["id"] not in rel_rows)
+        n_r_upd = sum(1 for r in rels if r["id"] in rel_rows and rel_rows[r["id"]] != r)
         rel_rows.update({r["id"]: r for r in rels})
         write_jsonl(base / "releases.jsonl", sorted(rel_rows.values(), key=lambda r: (r["created"], r["tag"])))
         commits = collect_commits(owner, name, branch, since_c, tok)
@@ -220,7 +220,7 @@ def main():
                                  lambda r: (r["date"], r["id"]))
 
         print(f"{owner}/{name}: pulls {len(pulls)} read, {n_p[0]} new, {n_p[1]} updated; "
-              f"releases {len(rels)} read, {n_r_new} new; commits {len(commits)} read, {n_c[0]} new, {n_c[1]} updated")
+              f"releases {len(rels)} read, {n_r_new} new, {n_r_upd} updated; commits {len(commits)} read, {n_c[0]} new, {n_c[1]} updated")
 
 
 if __name__ == "__main__":

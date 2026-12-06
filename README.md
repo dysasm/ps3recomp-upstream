@@ -12,21 +12,21 @@ Daily archive of what the upstream ps3recomp repositories publish, and an inbox 
 - `data/<owner>/pulls/YYYY.jsonl`: every pull request, by creation year, upserted when it changes (state, head commit, changed files with line counts, labels, description).
 - `data/<owner>/commits/YYYY.jsonl`: every commit seen on the default branch, by commit year.
 - `data/<owner>/releases.jsonl`: every release (tag, date, notes, tagged commit).
-- [`INBOX.md`](INBOX.md): generated daily. Per source, only what the trunk has neither taken nor triaged (and pull requests updated since their verdict), each with a risk-tier hint; everything else is a count.
-- `triage/announced.json`: what the daily comment on the "Upstream triage" issue has already listed.
+- [`INBOX.md`](INBOX.md): generated daily. Per source, only what the trunk has neither taken nor triaged (plus pull requests updated, closed, merged, or landed since an open verdict), each with a risk-tier hint; everything else is a count.
 - `config.json`: the sources, the trunk, and the path rules for the risk-tier hint.
+- `tests/test_inbox.py`: unit tests for tier classification, pull-request state transitions, and JSONL upserts.
 
 Plain `.jsonl` without LFS on purpose: appends and small rewrites delta-compress well in Git.
 
 ## How it runs
 
-`.github/workflows/collect.yml` runs daily (and on demand): `scripts/collect.py` reads the GitHub GraphQL API (incremental from the newest stored record, `--backfill` for everything), then `scripts/inbox.py` clones the trunk, fetches each source's branch into it to see which commits and releases it already has, reads the trunk's verdicts in `docs/upstream/triage.jsonl`, and writes `INBOX.md`. New or updated items are posted as a comment on the open issue labelled `tracking` titled "Upstream triage".
+`.github/workflows/collect.yml` runs daily (and on demand): `scripts/collect.py` reads the GitHub GraphQL API (incremental from the newest stored record, `--backfill` for everything), then `scripts/inbox.py` clones the trunk, fetches each source's branch into it to see which commits and releases it already has, reads the trunk's verdicts in `docs/upstream/triage.jsonl`, and writes `INBOX.md` plus the workflow's step summary (no automatic issue comments or notification spam; read `INBOX.md` when ready to triage, or use GitHub's native Watch → Custom → Releases on upstream repos for release alerts).
 
 Locally (Python 3.9+, no dependencies; the token comes from `gh auth token`):
 
 ```sh
 python scripts/collect.py
-python scripts/inbox.py --ce ../ps3recomp-ce --ref sp00nznet=refs/remotes/sp00nz/master --ref soyjxck=refs/remotes/origin/master
+python scripts/inbox.py --ce ../onechanbara-recomp/ps3recomp --ref sp00nznet=refs/remotes/sp00nz/master --ref soyjxck=refs/remotes/origin/master
 ```
 
 ## Status and tiers
@@ -34,7 +34,8 @@ python scripts/inbox.py --ce ../ps3recomp-ce --ref sp00nznet=refs/remotes/sp00nz
 | Status | Meaning |
 |---|---|
 | 🆕 new | neither in the trunk nor triaged |
-| 🔁 updated | a pull request whose head moved since its verdict |
+| 🔁 updated | an open pull request whose head moved since its verdict |
+| 🔁 closed upstream / 🔁 merged upstream / 🔁 in trunk | a pull request with an open verdict whose upstream state changed |
 
 Triaged items live in the trunk: open work in `docs/upstream/QUEUE.md`, every verdict in `docs/upstream/triage.jsonl`, reasons by month in `docs/upstream/log/`.
 

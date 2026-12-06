@@ -37,7 +37,7 @@
       "label": "other platforms, tools or lifter",
       "globs": [
         "libs/video/rsx_metal*",
-        "libs/video/rsx_vulkan*",
+        "libs/video/rsx_vulkan_backend*",
         "libs/video/rsx_d3d12_backend*",
         "*.m",
         "*.mm",

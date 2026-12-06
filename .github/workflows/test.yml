@@ -1,0 +1,22 @@
+name: Test
+
+on:
+  push:
+    paths:
+      - "scripts/**"
+      - "tests/**"
+      - "config.json"
+      - ".github/workflows/**"
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python3 tests/test_inbox.py
