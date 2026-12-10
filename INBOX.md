@@ -6,12 +6,13 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 10 to look at
+### Pull requests: 11 to look at
 
 Not listed: 620 in trunk, 142 closed upstream, untriaged, 35 triaged: merged, 27 triaged: evaluate, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#913](https://github.com/sp00nznet/ps3recomp/pull/913) | 2026-12-10 |  | undecuple | np_psnr: report a relayed send the host refused | +156/-10, 8 files | 3 values a title reads |
 | 🆕 new | [#912](https://github.com/sp00nznet/ps3recomp/pull/912) | 2026-12-09 |  | undecuple | np_psnr: fail a relayed send too large for one UDP datagram | +116/-10, 8 files | 3 values a title reads |
 | 🆕 new | [#911](https://github.com/sp00nznet/ps3recomp/pull/911) | 2026-12-09 |  | MaChInEgUn3 | timer: PS3_CLOCK_STEP_CAP, a cap on the guest clocks' advance per guest frame | +683/-22, 16 files | 4 SPU/SPURS/threads |
 | 🆕 new | [#909](https://github.com/sp00nznet/ps3recomp/pull/909) | 2026-12-08 |  | undecuple | psnr: update the vendored client to re-psn v0.14.0 | +1663/-104, 3 files | 3 values a title reads |
@@ -119,12 +120,14 @@ Not listed: none.
 | 🆕 new | [des-0.14.0-11](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-11) | 2026-11-28 | ps3recomp des-0.14.0-11 |
 | 🆕 new | [des-0.14.0-10](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-10) | 2026-11-26 | ps3recomp des-0.14.0-10 |
 
-### Commits on `master` not in the trunk: 254 to look at
+### Commits on `master` not in the trunk: 256 to look at
 
-Not listed: 2 triaged: merged; 144 merge commits.
+Not listed: 2 triaged: merged; 146 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`2b19f037`](https://github.com/JonathanDC64/ps3recomp/commit/2b19f03783cb730ced5e14dc3893767adaba5eec) | 2026-12-09 | Sharp hair: depth copies only where the texture is mostly solid | 2 | 2 renderer/runtime |
+| 🆕 new | [`71fa35f4`](https://github.com/JonathanDC64/ps3recomp/commit/71fa35f4acb8e63c5247bed046b5fabecdd9135e) | 2026-12-09 | Vulkan frame generation: show the held frame from the GPU wait too | 5 | 2 renderer/runtime |
 | 🆕 new | [`d2a67ab8`](https://github.com/JonathanDC64/ps3recomp/commit/d2a67ab869570951aa70437ec5f0d5dca15a8a83) | 2026-12-09 | AO: hold the temporal history to this frame's AO about the pixel | 1 | 2 renderer/runtime |
 | 🆕 new | [`c694c707`](https://github.com/JonathanDC64/ps3recomp/commit/c694c70794857bcc6a2b72ef4777b8ae79435ba0) | 2026-12-09 | Soft passes: depth copies only for named readers, blended twins only … | 2 | 2 renderer/runtime |
 | 🆕 new | [`4c3a5bee`](https://github.com/JonathanDC64/ps3recomp/commit/4c3a5bee618d5632a58ef9d0997d717ee4cf5c89) | 2026-12-09 | Contact shadows: read the shadow draws' constants from a CPU copy | 3 | 2 renderer/runtime |
