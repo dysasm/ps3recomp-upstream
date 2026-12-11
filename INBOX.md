@@ -36,18 +36,32 @@ Not listed: none; 0 merge commits.
 
 ### Pull requests: 0 to look at
 
-Not listed: 7 closed upstream, untriaged, 1 in trunk.
+Not listed: 8 closed upstream, untriaged, 1 in trunk.
 
 ### Releases: 0 to look at
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 60 to look at
+### Commits on `master` not in the trunk: 74 to look at
 
-Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 20 merge commits.
+Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 22 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`cc4b9a3e`](https://github.com/soyjxck/ps3recomp/commit/cc4b9a3eec5b1133bed907275cbd8d77d47b1cc9) | 2026-12-11 | vm_watch: the adaptive quarantine on Android only, by default | 1 | 2 renderer/runtime |
+| 🆕 new | [`c3faee6f`](https://github.com/soyjxck/ps3recomp/commit/c3faee6fe6c930601ae2ab929d042606ac6c0880) | 2026-12-11 | Vulkan engine: a lost surface on Windows or a console gets its chain … | 1 | 2 renderer/runtime |
+| 🆕 new | [`813e97ff`](https://github.com/soyjxck/ps3recomp/commit/813e97ffaea9c7530d2f48766b8ecc6f1e3c7545) | 2026-12-11 | vm_watch: unarm evicted textures and add adaptive hot-page quarantine | 4 | 2 renderer/runtime |
+| 🆕 new | [`c2392e37`](https://github.com/soyjxck/ps3recomp/commit/c2392e3760d09644ebd7c7687bde812bbefdec46) | 2026-12-11 | Vulkan on Android: non-blocking surface recovery and shared pipeline … | 2 | 2 renderer/runtime |
+| 🆕 new | [`6f55072c`](https://github.com/soyjxck/ps3recomp/commit/6f55072c156d43b06179955b3efa0c9d5a0f4c0d) | 2026-12-11 | Vulkan engine: a surface is made again only where SDL can make one | 1 | 2 renderer/runtime |
+| 🆕 new | [`50c65104`](https://github.com/soyjxck/ps3recomp/commit/50c65104b6d606319477abea3a62a82bb86fc7b0) | 2026-12-11 | Vulkan on Android: the surface back after a resume, the PSO cache, cl… | 4 | 2 renderer/runtime |
+| 🆕 new | [`fb4b20d2`](https://github.com/soyjxck/ps3recomp/commit/fb4b20d2f8b3fe72f0741c023c2f7926d1fc2608) | 2026-12-11 | Vulkan: a finger on the screen is not a mouse button | 1 | 2 renderer/runtime |
+| 🆕 new | [`fd3f38f8`](https://github.com/soyjxck/ps3recomp/commit/fd3f38f8e55f30021df289e1c4bfc4880bb46dec) | 2026-12-11 | vm_watch: unarm a freed block's pages | 3 | 3 values a title reads |
+| 🆕 new | [`7b7460b1`](https://github.com/soyjxck/ps3recomp/commit/7b7460b1ef11be1632b461e9d051342285031277) | 2026-12-11 | Streamline: RSX_SL_LOG=1 shows its information lines too | 1 | 2 renderer/runtime |
+| 🆕 new | [`869d0350`](https://github.com/soyjxck/ps3recomp/commit/869d0350d5e55a87632ce4ec4785db50e31f3440) | 2026-12-11 | Streamline: frame-based tagging asked for, the picture's area tagged … | 1 | 2 renderer/runtime |
+| 🆕 new | [`aab2eef4`](https://github.com/soyjxck/ps3recomp/commit/aab2eef4a058f7c3239fe796377eff985c96f8d3) | 2026-12-11 | D3D12: the built-in upscaler's sharpening takes RSX_UPSCALE_SHARPNESS… | 1 | 2 renderer/runtime |
+| 🆕 new | [`5c2f378c`](https://github.com/soyjxck/ps3recomp/commit/5c2f378cb36f05c8efd9638919543185ed2a93de) | 2026-12-11 | D3D12: DLSS Frame Generation and Reflex through NVIDIA Streamline, DL… | 7 | 2 renderer/runtime |
+| 🆕 new | [`e787ddec`](https://github.com/soyjxck/ps3recomp/commit/e787ddecd0c505ce6e0ce8f6453b039ff96025d2) | 2026-12-11 | Vulkan engine on Linux: where the free cursor is over the window | 2 | 2 renderer/runtime |
+| 🆕 new | [`d4a57307`](https://github.com/soyjxck/ps3recomp/commit/d4a573079f51d55ae5a3477a0d5295c5b2fd997a) | 2026-12-10 | Vulkan engine on Android: an unturned swap chain where the surface is… | 2 | 2 renderer/runtime |
 | 🆕 new | [`7c346c0a`](https://github.com/soyjxck/ps3recomp/commit/7c346c0a92ba33eaed138d50af35bc02c787aa61) | 2026-12-09 | SPU regions on AArch64: the compiled SPU functions in NEON | 3 | 4 SPU/SPURS/threads |
 | 🆕 new | [`008d5fba`](https://github.com/soyjxck/ps3recomp/commit/008d5fba5cf21039bf4705a12127bdb86caae2dd) | 2026-12-09 | Metal: guest shaders get safe math with fast library functions on mac… | 1 | 1 other platforms, tools or lifter |
 | 🆕 new | [`3a2bd72c`](https://github.com/soyjxck/ps3recomp/commit/3a2bd72c35b7b5b5a5d487c38ac5746ecab7c586) | 2026-12-09 | SPU: the pending transfer is the context's on macOS too | 3 | 4 SPU/SPURS/threads |
@@ -389,12 +403,15 @@ Not listed: 2 triaged: merged; 146 merge commits.
 
 Not listed: none.
 
-### Commits on `main` not in the trunk: 77 to look at
+### Commits on `main` not in the trunk: 80 to look at
 
-Not listed: 1 triaged: merged; 72 merge commits.
+Not listed: 1 triaged: merged; 75 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`be37fbb0`](https://github.com/tekulvw/ps3recomp/commit/be37fbb07614570ad58d4df221b5edd9994b72ca) | 2026-12-11 | feat(audio): opt-in larger device cushion and raised mixing thread | 4 | 3 values a title reads |
+| 🆕 new | [`220ea076`](https://github.com/tekulvw/ps3recomp/commit/220ea0761a16c33411a3c07762bf8673eaeceb60) | 2026-12-11 | feat(gcm): scope semaphore acquire holds to listed labels and wake on… | 5 | 3 values a title reads |
+| 🆕 new | [`e1f1ae0c`](https://github.com/tekulvw/ps3recomp/commit/e1f1ae0c7f0360a203dc7573fa61e77158820b29) | 2026-12-11 | feat(spurs): finish named job modules without running them, for lab A… | 5 | 4 SPU/SPURS/threads |
 | 🆕 new | [`13d8e43a`](https://github.com/tekulvw/ps3recomp/commit/13d8e43ad1bc5cdca33d0270b007709da278c11a) | 2026-12-05 | fix(fs): enforce read-only disc mount before host mutations | 9 | 3 values a title reads |
 | 🆕 new | [`38213430`](https://github.com/tekulvw/ps3recomp/commit/38213430b5d55644d0af64ebefe3b3b2b465f5a0) | 2026-12-01 | feat(vfs): add optional HDD file overlay routing (#211) | 12 | 3 values a title reads |
 | 🆕 new | [`da186f94`](https://github.com/tekulvw/ps3recomp/commit/da186f9457d40c4c96b53f05b97903c6c8027669) | 2026-12-01 | fix(gcm): scope semaphore timeouts to pending acquire lifetime | 4 | 3 values a title reads |
