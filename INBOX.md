@@ -42,12 +42,46 @@ Not listed: 8 closed upstream, untriaged, 1 in trunk.
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 74 to look at
+### Commits on `master` not in the trunk: 108 to look at
 
-Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 22 merge commits.
+Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 25 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`92f2c336`](https://github.com/soyjxck/ps3recomp/commit/92f2c3364418eb2b4760bb7f5187bda3b30c0601) | 2026-12-12 | Vulkan: shaders keep NaN and infinity (SignedZeroInfNanPreserve) wher… | 2 | 2 renderer/runtime |
+| 🆕 new | [`4354861a`](https://github.com/soyjxck/ps3recomp/commit/4354861ad6b186493b2a60741bfaacecc791a5bd) | 2026-12-11 | SPU GETLLAR idle wait: the 1 ms tier on macOS too | 1 | 4 SPU/SPURS/threads |
+| 🆕 new | [`b443441a`](https://github.com/soyjxck/ps3recomp/commit/b443441a0e41b08a1bda054b1a02de530ad4c944) | 2026-12-11 | Metal: paced presents (afterMinimumDuration), and when frames really … | 3 | 2 renderer/runtime |
+| 🆕 new | [`9003cde7`](https://github.com/soyjxck/ps3recomp/commit/9003cde7294cf3d2cf08c9a4e8c296c693f33825) | 2026-12-11 | ppu_fma_fast.h: PPU_FMA_FAST_BUILTIN sends __builtin_fma through it too | 1 | 2 renderer/runtime |
+| 🆕 new | [`202b45d6`](https://github.com/soyjxck/ps3recomp/commit/202b45d6375691d48212ff76771287a5fe69840a) | 2026-12-11 | runtime/ppu/ppu_fma_fast.h: an exact fma() for lifted code without FMA | 3 | 2 renderer/runtime |
+| 🆕 new | [`7eff86f2`](https://github.com/soyjxck/ps3recomp/commit/7eff86f2dcb0a8ecd6466088f8c2816d62073dd2) | 2026-12-11 | docs/PS4.md: what software FMA costs, a game-sized image, the state o… | 1 | 0 docs/tests/CI |
+| 🆕 new | [`c82bfac9`](https://github.com/soyjxck/ps3recomp/commit/c82bfac919ba645a2deae4113a503dff27fa5a0a) | 2026-12-11 | PlayStation 4: the instruction check names SSE4a, which the console has | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`63671562`](https://github.com/soyjxck/ps3recomp/commit/63671562c33e5413c62b60640572025dfa7b46d1) | 2026-12-11 | PlayStation 4: what the PlayStation 5 taught, an instruction check, f… | 9 | 2 renderer/runtime |
+| 🆕 new | [`3ae466af`](https://github.com/soyjxck/ps3recomp/commit/3ae466af20f08e91a1a861b53a91f0d2724c22a8) | 2026-12-11 | docs/PS4.md: packages with a game in them, the two folders, a PlaySta… | 1 | 0 docs/tests/CI |
+| 🆕 new | [`7be22712`](https://github.com/soyjxck/ps3recomp/commit/7be2271204f9a956cc0ed8d78fbc4fe23cb5948f) | 2026-12-11 | PlayStation 4: PkgTool writes a long path table as it writes every file | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`0212e1c7`](https://github.com/soyjxck/ps3recomp/commit/0212e1c76364d64b30749ab45fabc827563d4c38) | 2026-12-11 | PlayStation 4: PkgTool gains pkg_compare, a package against its sourc… | 2 | 1 other platforms, tools or lifter |
+| 🆕 new | [`59290068`](https://github.com/soyjxck/ps3recomp/commit/5929006810ede0d324ba8ce3b665af5cf987a816) | 2026-12-11 | PlayStation 4: package.sh can leave the title as a folder too | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`051c5fad`](https://github.com/soyjxck/ps3recomp/commit/051c5fad63fd07ae194f71650c478f7a8b3ca20a) | 2026-12-11 | PlayStation 4: the content folder is /app0, the data folder /data/<ti… | 1 | 2 renderer/runtime |
+| 🆕 new | [`ab563606`](https://github.com/soyjxck/ps3recomp/commit/ab5636063e510bcaac5769fe65afef8f0846ac37) | 2026-12-11 | PlayStation 4: PkgTool built from LibOrbisPkg's source, for packages … | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`d16c9a3b`](https://github.com/soyjxck/ps3recomp/commit/d16c9a3b05fe0e3b1b3080767996c8ea030759ab) | 2026-12-11 | PlayStation 4: the thread wrapper declares pthread_attr_getstackaddr … | 1 | 2 renderer/runtime |
+| 🆕 new | [`8f1f1b42`](https://github.com/soyjxck/ps3recomp/commit/8f1f1b4239e5a4d095624d392368c3443454d06a) | 2026-12-11 | PlayStation 4: a granule the kernel will not close stays open | 2 | 2 renderer/runtime |
+| 🆕 new | [`d36e2f6e`](https://github.com/soyjxck/ps3recomp/commit/d36e2f6e516e41bce8119008cba34cd94ba4059b) | 2026-12-11 | rsx_replay as a console runs it, on Linux (hosttest); the guard's start | 4 | 2 renderer/runtime |
+| 🆕 new | [`69e619b2`](https://github.com/soyjxck/ps3recomp/commit/69e619b2131309806d43ab9d6eda4c20a57adb0f) | 2026-12-11 | PlayStation 4: the fault frame's layout is asserted at compile time | 2 | 2 renderer/runtime |
+| 🆕 new | [`c1cc918c`](https://github.com/soyjxck/ps3recomp/commit/c1cc918ca3eaab90e44c68d9044b03bad8f058c5) | 2026-12-11 | docs/PS4.md: the PlayStation 4 build | 1 | 0 docs/tests/CI |
+| 🆕 new | [`fd12a696`](https://github.com/soyjxck/ps3recomp/commit/fd12a6960c6e06fc24bddfcd72a92081b7b3b619) | 2026-12-11 | PlayStation 4 titles: the self-test, the replay tool, packages | 7 | 2 runtime (unmatched) |
+| 🆕 new | [`3741baf4`](https://github.com/soyjxck/ps3recomp/commit/3741baf4fac2105ad1af90bf9a4481b3aa217e8b) | 2026-12-11 | PlayStation 4: the console behind the host layer, and its toolchain | 18 | 3 values a title reads |
+| 🆕 new | [`0a70971e`](https://github.com/soyjxck/ps3recomp/commit/0a70971eb19c7cbd60ece13ee43ce70434e4148a) | 2026-12-11 | Draw engine: the texture mutation hash in CRC32C on ARMv8 | 1 | 2 renderer/runtime |
+| 🆕 new | [`d0faa7dd`](https://github.com/soyjxck/ps3recomp/commit/d0faa7dd4f17653259c6af49a526bccb96eb26de) | 2026-12-11 | Switch: the window lets go of a swap chain's buffers before they are … | 2 | 2 renderer/runtime |
+| 🆕 new | [`7a30106a`](https://github.com/soyjxck/ps3recomp/commit/7a30106a3c1e2b1b29ea57eb8f25fdf9ef065837) | 2026-12-11 | Switch: a sampling profiler (PS3_SWITCH_PROFILE) | 3 | 2 renderer/runtime |
+| 🆕 new | [`899d1038`](https://github.com/soyjxck/ps3recomp/commit/899d1038784e6c34f03d7468572f948eca04e976) | 2026-12-11 | Switch: the sound's SPU task at priority 0x24, as on Windows and macOS | 2 | 4 SPU/SPURS/threads |
+| 🆕 new | [`c539cb8e`](https://github.com/soyjxck/ps3recomp/commit/c539cb8e1e0ea5942cf45adec2204f09b7372226) | 2026-12-11 | SPU regions on AArch64 with GCC 12 and later (the Switch) | 3 | 4 SPU/SPURS/threads |
+| 🆕 new | [`b1dfc90e`](https://github.com/soyjxck/ps3recomp/commit/b1dfc90e66ad420106fad7ace01b9fcb354963df) | 2026-12-11 | Consoles: the log buffered from ps3_console_init, as a desktop's is f… | 5 | 2 renderer/runtime |
+| 🆕 new | [`03996a3d`](https://github.com/soyjxck/ps3recomp/commit/03996a3dc89ade08b624d1ffc2d400d73361a9f5) | 2026-12-11 | PS5: the sound's threads raised, as on Windows, macOS and the Switch | 7 | 4 SPU/SPURS/threads |
+| 🆕 new | [`f0d2d3dd`](https://github.com/soyjxck/ps3recomp/commit/f0d2d3dd52bc763c85254a86a5573aff4ade0505) | 2026-12-11 | lwmutex: the consoles wait on the lock word too; LWM_COUNT and PS3_ME… | 1 | 2 renderer/runtime |
+| 🆕 new | [`2f1044c7`](https://github.com/soyjxck/ps3recomp/commit/2f1044c72c4be5ba3c970b7fbe98eb3a02d89db6) | 2026-12-11 | D3D12: the encoder thread on by default (RSX_ENCODE_THREAD=0 turns it… | 2 | 2 renderer/runtime |
+| 🆕 new | [`00f1fc24`](https://github.com/soyjxck/ps3recomp/commit/00f1fc244ba3b6305d788f567baec59454941b60) | 2026-12-11 | Vulkan engine on Windows: the pipeline list's warm-up and the driver … | 2 | 2 renderer/runtime |
+| 🆕 new | [`0d1bc5c4`](https://github.com/soyjxck/ps3recomp/commit/0d1bc5c4839f98c39b4f00b48c3e2b6a5d56e574) | 2026-12-11 | Build: PS3RECOMP_X86_LEVEL, the runtime's own code at a port's x86-64… | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`ed0065cd`](https://github.com/soyjxck/ps3recomp/commit/ed0065cdfa0c5a4e33b6f030d62d65bc2af44db6) | 2026-12-11 | Build: floating-point contraction off under clang-cl too | 2 | 1 other platforms, tools or lifter |
+| 🆕 new | [`9e77caf5`](https://github.com/soyjxck/ps3recomp/commit/9e77caf597549a3152ec3d8e425786095ea6e826) | 2026-12-11 | rsx engines: the query fence without the wait on D3D12 and Vulkan (RS… | 3 | 2 renderer/runtime |
 | 🆕 new | [`cc4b9a3e`](https://github.com/soyjxck/ps3recomp/commit/cc4b9a3eec5b1133bed907275cbd8d77d47b1cc9) | 2026-12-11 | vm_watch: the adaptive quarantine on Android only, by default | 1 | 2 renderer/runtime |
 | 🆕 new | [`c3faee6f`](https://github.com/soyjxck/ps3recomp/commit/c3faee6fe6c930601ae2ab929d042606ac6c0880) | 2026-12-11 | Vulkan engine: a lost surface on Windows or a console gets its chain … | 1 | 2 renderer/runtime |
 | 🆕 new | [`813e97ff`](https://github.com/soyjxck/ps3recomp/commit/813e97ffaea9c7530d2f48766b8ecc6f1e3c7545) | 2026-12-11 | vm_watch: unarm evicted textures and add adaptive hot-page quarantine | 4 | 2 renderer/runtime |
@@ -134,12 +168,18 @@ Not listed: none.
 | 🆕 new | [des-0.14.0-11](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-11) | 2026-11-28 | ps3recomp des-0.14.0-11 |
 | 🆕 new | [des-0.14.0-10](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-10) | 2026-11-26 | ps3recomp des-0.14.0-10 |
 
-### Commits on `master` not in the trunk: 256 to look at
+### Commits on `master` not in the trunk: 262 to look at
 
-Not listed: 2 triaged: merged; 146 merge commits.
+Not listed: 2 triaged: merged; 156 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`b36ae938`](https://github.com/JonathanDC64/ps3recomp/commit/b36ae93884ae80ad6e64ade5feff99a2ad6e6657) | 2026-12-12 | Problem report: the GPU's own time in its window | 10 | 2 renderer/runtime |
+| 🆕 new | [`d032e1c6`](https://github.com/JonathanDC64/ps3recomp/commit/d032e1c602f2581930ea8ff7d77e002a98f9141d) | 2026-12-12 | Havok's job-queue poll sleeps until its lock moves by default (not on… | 2 | 4 SPU/SPURS/threads |
+| 🆕 new | [`c581c473`](https://github.com/JonathanDC64/ps3recomp/commit/c581c4734f58e7d6ad37c155665b7b49f37b5a50) | 2026-12-12 | D3D12: three swap chain images, so V-sync no longer drops 60 fps to 40 | 3 | 2 renderer/runtime |
+| 🆕 new | [`ef9f75a7`](https://github.com/JonathanDC64/ps3recomp/commit/ef9f75a7919f2c640c61f989fc3032f7987368ea) | 2026-12-12 | Havok's job-queue poll sleeps until its lock moves (knob) | 5 | 4 SPU/SPURS/threads |
+| 🆕 new | [`6385e42c`](https://github.com/JonathanDC64/ps3recomp/commit/6385e42cf95c0b49ebc4d4c0fd563e9a1c6ea9b3) | 2026-12-12 | CI: unpack sccache with Python on Windows (the image has no unzip) | 1 | 0 docs/tests/CI |
+| 🆕 new | [`62eef613`](https://github.com/JonathanDC64/ps3recomp/commit/62eef613804a547f44ba717d5526a565f645a97d) | 2026-12-11 | rsxcore: occlusion counts no longer drain the GPU | 3 | 2 renderer/runtime |
 | 🆕 new | [`2b19f037`](https://github.com/JonathanDC64/ps3recomp/commit/2b19f03783cb730ced5e14dc3893767adaba5eec) | 2026-12-09 | Sharp hair: depth copies only where the texture is mostly solid | 2 | 2 renderer/runtime |
 | 🆕 new | [`71fa35f4`](https://github.com/JonathanDC64/ps3recomp/commit/71fa35f4acb8e63c5247bed046b5fabecdd9135e) | 2026-12-09 | Vulkan frame generation: show the held frame from the GPU wait too | 5 | 2 renderer/runtime |
 | 🆕 new | [`d2a67ab8`](https://github.com/JonathanDC64/ps3recomp/commit/d2a67ab869570951aa70437ec5f0d5dca15a8a83) | 2026-12-09 | AO: hold the temporal history to this frame's AO about the pixel | 1 | 2 renderer/runtime |
@@ -403,13 +443,24 @@ Not listed: 2 triaged: merged; 146 merge commits.
 
 Not listed: none.
 
-### Commits on `main` not in the trunk: 80 to look at
+### Commits on `main` not in the trunk: 91 to look at
 
-Not listed: 1 triaged: merged; 75 merge commits.
+Not listed: 1 triaged: merged; 84 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`7ac18cca`](https://github.com/tekulvw/ps3recomp/commit/7ac18ccaffd717a606ac3944e32c423a5051020d) | 2026-12-12 | perf(spurs): opt-in cheaper native job path: ready read, wake only a … | 8 | 4 SPU/SPURS/threads |
+| 🆕 new | [`8d077aaa`](https://github.com/tekulvw/ps3recomp/commit/8d077aaad84c44948757f9f54ee54755459712e6) | 2026-12-12 | test(spurs): link the latency statistics into the workload flag fixture | 1 | 0 docs/tests/CI |
+| 🆕 new | [`9e77d4eb`](https://github.com/tekulvw/ps3recomp/commit/9e77d4ebb6b039367742801462b698970286ecb3) | 2026-12-12 | perf(ppu): fast path for indirect calls with no dispatch diagnostic a… | 5 | 2 renderer/runtime |
+| 🆕 new | [`6c7e1203`](https://github.com/tekulvw/ps3recomp/commit/6c7e12030ac10e912d7535f94bed0d3de3976404) | 2026-12-12 | perf(spurs): opt-in job latency statistics, worker spin and poll wake | 12 | 4 SPU/SPURS/threads |
+| 🆕 new | [`e0902e3f`](https://github.com/tekulvw/ps3recomp/commit/e0902e3ff93efc92d26165d724bd622ce7cd9019) | 2026-12-12 | perf(spu): opt-in lock-free snapshot for PPU loads of marked lines | 9 | 4 SPU/SPURS/threads |
+| 🆕 new | [`a0376cd2`](https://github.com/tekulvw/ps3recomp/commit/a0376cd2ddb8edc9a283177652cb868d8dc977f7) | 2026-12-12 | test(spurs): raise the run-loop fixture's S atomically, and race PPU … | 4 | 0 docs/tests/CI |
+| 🆕 new | [`8e19af5b`](https://github.com/tekulvw/ps3recomp/commit/8e19af5b0fbae151fcb699d63102a388baec7b54) | 2026-12-12 | test(spurs): force the run-loop fixture's reservation loss and report… | 1 | 0 docs/tests/CI |
 | 🆕 new | [`be37fbb0`](https://github.com/tekulvw/ps3recomp/commit/be37fbb07614570ad58d4df221b5edd9994b72ca) | 2026-12-11 | feat(audio): opt-in larger device cushion and raised mixing thread | 4 | 3 values a title reads |
+| 🆕 new | [`410ece81`](https://github.com/tekulvw/ps3recomp/commit/410ece81e5f95d120e48b3347322680ebd5101ca) | 2026-12-11 | test(bench): add a per-call benchmark of the PPU hot paths | 1 | 0 docs/tests/CI |
+| 🆕 new | [`8442255f`](https://github.com/tekulvw/ps3recomp/commit/8442255f901b29bdb5ca8936cae829818665523b) | 2026-12-11 | perf(prx): remember export lookups per thread until the registry changes | 2 | 2 renderer/runtime |
+| 🆕 new | [`9b66b4ed`](https://github.com/tekulvw/ps3recomp/commit/9b66b4ed1c90ccbd29d6ecb56cee097207edc0f1) | 2026-12-11 | perf(diagnostics): make the off audio chronology hooks cost a load | 1 | 2 renderer/runtime |
+| 🆕 new | [`7663e292`](https://github.com/tekulvw/ps3recomp/commit/7663e292f3a8d049731e5ece50e4666d24483bf6) | 2026-12-11 | perf(spu): keep errno off the PPU marked-line read path | 5 | 4 SPU/SPURS/threads |
 | 🆕 new | [`220ea076`](https://github.com/tekulvw/ps3recomp/commit/220ea0761a16c33411a3c07762bf8673eaeceb60) | 2026-12-11 | feat(gcm): scope semaphore acquire holds to listed labels and wake on… | 5 | 3 values a title reads |
 | 🆕 new | [`e1f1ae0c`](https://github.com/tekulvw/ps3recomp/commit/e1f1ae0c7f0360a203dc7573fa61e77158820b29) | 2026-12-11 | feat(spurs): finish named job modules without running them, for lab A… | 5 | 4 SPU/SPURS/threads |
 | 🆕 new | [`13d8e43a`](https://github.com/tekulvw/ps3recomp/commit/13d8e43ad1bc5cdca33d0270b007709da278c11a) | 2026-12-05 | fix(fs): enforce read-only disc mount before host mutations | 9 | 3 values a title reads |
