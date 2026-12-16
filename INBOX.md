@@ -62,9 +62,13 @@ Not listed: none; 0 merge commits.
 
 ## soyjxck/ps3recomp
 
-### Pull requests: 0 to look at
+### Pull requests: 1 to look at
 
 Not listed: 12 closed upstream, untriaged, 1 in trunk.
+
+| | PR | Updated | Draft | Author | Title | Size | Tier |
+|---|---|---|---|---|---|---|---|
+| 🆕 new | [#14](https://github.com/soyjxck/ps3recomp/pull/14) | 2026-12-16 |  | aboba1414 | Vulkan: Mali/mobile GPU portability fixes and RSX_LOW_VRAM=1 | +128/-28, 3 files | 2 renderer/runtime |
 
 ### Releases: 0 to look at
 
@@ -213,12 +217,13 @@ Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 tr
 
 ## JonathanDC64/ps3recomp (since 2026-11-21)
 
-### Releases: 3 to look at
+### Releases: 4 to look at
 
 Not listed: none.
 
 | | Tag | Date | Name |
 |---|---|---|---|
+| 🆕 new | [des-0.14.0-13](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-13) | 2026-12-16 | ps3recomp des-0.14.0-13 |
 | 🆕 new | [des-0.14.0-12](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-12) | 2026-12-13 | ps3recomp des-0.14.0-12 |
 | 🆕 new | [des-0.14.0-11](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-11) | 2026-11-28 | ps3recomp des-0.14.0-11 |
 | 🆕 new | [des-0.14.0-10](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-10) | 2026-11-26 | ps3recomp des-0.14.0-10 |
@@ -588,12 +593,14 @@ Not listed: 2 triaged: merged; 172 merge commits.
 
 Not listed: none.
 
-### Commits on `main` not in the trunk: 107 to look at
+### Commits on `main` not in the trunk: 109 to look at
 
-Not listed: 1 triaged: merged; 93 merge commits.
+Not listed: 1 triaged: merged; 95 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`5e8579b8`](https://github.com/tekulvw/ps3recomp/commit/5e8579b8df771e586d5898729e024bb0f0760f16) | 2026-12-16 | fix(np): answer sceNpDrmIsAvailable for the file, so a missing licenc… | 10 | 3 values a title reads |
+| 🆕 new | [`2a529ed3`](https://github.com/tekulvw/ps3recomp/commit/2a529ed3353628d4fa4fa22c61b3394565bec2bf) | 2026-12-16 | fix(audio): reopen the WASAPI output after device loss, and log the o… | 4 | 3 values a title reads |
 | 🆕 new | [`69ff0381`](https://github.com/tekulvw/ps3recomp/commit/69ff0381d7fc67c94a82b7fc1e5dc7031421b750) | 2026-12-16 | fix(spu-lifter): lean-calls closures follow transfers and skip dead code | 2 | 1 other platforms, tools or lifter |
 | 🆕 new | [`128cd4df`](https://github.com/tekulvw/ps3recomp/commit/128cd4dfcc3f424c2aff82453f9f22930f02ede5) | 2026-12-15 | perf(spu-lifter): experimental opt-in --lean-calls stores only the ca… | 5 | 4 SPU/SPURS/threads |
 | 🆕 new | [`51214c46`](https://github.com/tekulvw/ps3recomp/commit/51214c46198d39c1705c831b5632617cbecc0f5a) | 2026-12-15 | fix(spu-lifter): scalar --byte-idioms helpers implement the insertion… | 1 | 4 SPU/SPURS/threads |
