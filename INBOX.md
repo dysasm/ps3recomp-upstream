@@ -6,12 +6,13 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 38 to look at
+### Pull requests: 39 to look at
 
 Not listed: 620 in trunk, 142 closed upstream, untriaged, 33 triaged: merged, 23 triaged: evaluate, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#936](https://github.com/sp00nznet/ps3recomp/pull/936) | 2026-12-15 |  | undecuple | spu_lifter: a function that falls off its lifted range exits to the dispatcher | +142/-1, 3 files | 1 other platforms, tools or lifter |
 | 🆕 new | [#934](https://github.com/sp00nznet/ps3recomp/pull/934) | 2026-12-13 |  | riverzhou | diag: add three opt-in observation switches for SPU<->PPU data flow | +67/-2, 2 files | 4 SPU/SPURS/threads |
 | 🆕 new | [#933](https://github.com/sp00nznet/ps3recomp/pull/933) | 2026-12-13 |  | xuxinsss | D3D12: reuse fragment HLSL across pipeline state variants | +167/-2, 4 files | 2 renderer/runtime |
 | 🆕 new | [#932](https://github.com/sp00nznet/ps3recomp/pull/932) | 2026-12-13 |  | xuxinsss | D3D12: extract and persist guest pipeline blobs off the render thread | +471/-4, 4 files | 2 renderer/runtime |
@@ -63,18 +64,21 @@ Not listed: none; 0 merge commits.
 
 ### Pull requests: 0 to look at
 
-Not listed: 11 closed upstream, untriaged, 1 in trunk.
+Not listed: 12 closed upstream, untriaged, 1 in trunk.
 
 ### Releases: 0 to look at
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 131 to look at
+### Commits on `master` not in the trunk: 134 to look at
 
-Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 28 merge commits.
+Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 29 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`5230abf9`](https://github.com/soyjxck/ps3recomp/commit/5230abf93d197e1431556d20bf12dda9ab217d34) | 2026-12-15 | Read the HUD movie band in one snapshot and bound luma sampling | 2 | 2 renderer/runtime |
+| 🆕 new | [`fd148641`](https://github.com/soyjxck/ps3recomp/commit/fd148641aae76c2526016563fa5c549055fe9cb9) | 2026-12-15 | Vulkan: relax CGI movie bar blackness threshold for lifted black bars | 1 | 2 renderer/runtime |
+| 🆕 new | [`d51e3c04`](https://github.com/soyjxck/ps3recomp/commit/d51e3c04cad1343019c13b04f5fad09314581bf3) | 2026-12-14 | Vulkan: ultrawide CGI/Bink movie crop with subtitle band, present_las… | 3 | 2 renderer/runtime |
 | 🆕 new | [`89e993c1`](https://github.com/soyjxck/ps3recomp/commit/89e993c115972d1fbee4be0e1c7e798681f14dd2) | 2026-12-14 | Vulkan: SGSR2 in the record stream, exact upscale bounds, and the ups… | 16 | 2 renderer/runtime |
 | 🆕 new | [`950c54e3`](https://github.com/soyjxck/ps3recomp/commit/950c54e32cf762535daec5b889d091defe0d9a14) | 2026-12-13 | Vulkan on Android: handle app lifecycle via SDL_AddEventWatch and exp… | 2 | 2 renderer/runtime |
 | 🆕 new | [`090a876b`](https://github.com/soyjxck/ps3recomp/commit/090a876b3d1fa9e9d85bde6da9d7617ddf5d2997) | 2026-12-13 | Metal: a waiting port's warm-up is over once the archive is written, … | 1 | 1 other platforms, tools or lifter |
@@ -219,12 +223,16 @@ Not listed: none.
 | 🆕 new | [des-0.14.0-11](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-11) | 2026-11-28 | ps3recomp des-0.14.0-11 |
 | 🆕 new | [des-0.14.0-10](https://github.com/JonathanDC64/ps3recomp/releases/tag/des-0.14.0-10) | 2026-11-26 | ps3recomp des-0.14.0-10 |
 
-### Commits on `master` not in the trunk: 348 to look at
+### Commits on `master` not in the trunk: 352 to look at
 
-Not listed: 2 triaged: merged; 169 merge commits.
+Not listed: 2 triaged: merged; 172 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`9c893803`](https://github.com/JonathanDC64/ps3recomp/commit/9c893803e33de3541f65b865ed5c1eade32c33ae) | 2026-12-15 | rsxcore: start DLSS before Streamline on the start thread | 1 | 2 renderer/runtime |
+| 🆕 new | [`5addfbcb`](https://github.com/JonathanDC64/ps3recomp/commit/5addfbcb27e12813bf0654ab14bb2b83395b1b73) | 2026-12-15 | Drop a tool cache file added by mistake | 1 | 2 runtime (unmatched) |
+| 🆕 new | [`2d31e2f5`](https://github.com/JonathanDC64/ps3recomp/commit/2d31e2f5e06a3d76ae8388cb24a28bd9cccf6e87) | 2026-12-15 | vfs: read the game straight from a game pack | 39 | 4 SPU/SPURS/threads |
+| 🆕 new | [`8633034c`](https://github.com/JonathanDC64/ps3recomp/commit/8633034c32d3d0012c4440cbd42625d5ca475283) | 2026-12-15 | vk: Android's first swap chain waits for the window's surface, and sa… | 1 | 2 renderer/runtime |
 | 🆕 new | [`d5a48bb6`](https://github.com/JonathanDC64/ps3recomp/commit/d5a48bb65c3857b1d9cca30647d4a3c86430beeb) | 2026-12-14 | Android: a restart's handover in <files>/start.env, read at the start | 2 | 2 renderer/runtime |
 | 🆕 new | [`2afc5a33`](https://github.com/JonathanDC64/ps3recomp/commit/2afc5a3330136c98eda5ba06dd05afa75e9c0c75) | 2026-12-14 | SPU tests: a stub for ps3_host_raise_current, which the async pool no… | 3 | 0 docs/tests/CI |
 | 🆕 new | [`90a62d42`](https://github.com/JonathanDC64/ps3recomp/commit/90a62d42740d804dd4fc29a2bddc0c3e805f9325) | 2026-12-14 | Core window: ask the overlay about fingers before SDL's first touch m… | 2 | 2 renderer/runtime |
@@ -580,12 +588,27 @@ Not listed: 2 triaged: merged; 169 merge commits.
 
 Not listed: none.
 
-### Commits on `main` not in the trunk: 92 to look at
+### Commits on `main` not in the trunk: 107 to look at
 
-Not listed: 1 triaged: merged; 85 merge commits.
+Not listed: 1 triaged: merged; 93 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`69ff0381`](https://github.com/tekulvw/ps3recomp/commit/69ff0381d7fc67c94a82b7fc1e5dc7031421b750) | 2026-12-16 | fix(spu-lifter): lean-calls closures follow transfers and skip dead code | 2 | 1 other platforms, tools or lifter |
+| 🆕 new | [`128cd4df`](https://github.com/tekulvw/ps3recomp/commit/128cd4dfcc3f424c2aff82453f9f22930f02ede5) | 2026-12-15 | perf(spu-lifter): experimental opt-in --lean-calls stores only the ca… | 5 | 4 SPU/SPURS/threads |
+| 🆕 new | [`51214c46`](https://github.com/tekulvw/ps3recomp/commit/51214c46198d39c1705c831b5632617cbecc0f5a) | 2026-12-15 | fix(spu-lifter): scalar --byte-idioms helpers implement the insertion… | 1 | 4 SPU/SPURS/threads |
+| 🆕 new | [`36aa6c76`](https://github.com/tekulvw/ps3recomp/commit/36aa6c7649b29bbb18f9e652d764c73cd6666f6f) | 2026-12-15 | test(spu-lifter): keep each pass's result in the byte-idioms label case | 1 | 0 docs/tests/CI |
+| 🆕 new | [`55caa89e`](https://github.com/tekulvw/ps3recomp/commit/55caa89ea3e7417a4c82ff50b99367a63dc0c79d) | 2026-12-15 | perf(spu-lifter): opt-in --byte-idioms and --inline-machstat | 6 | 4 SPU/SPURS/threads |
+| 🆕 new | [`02b38e0d`](https://github.com/tekulvw/ps3recomp/commit/02b38e0dfa3a4dccd8868fd7ed02599174ef813a) | 2026-12-15 | test(spu): widen the attach window for its mutant; require the store-… | 3 | 4 SPU/SPURS/threads |
+| 🆕 new | [`11660bf9`](https://github.com/tekulvw/ps3recomp/commit/11660bf9c2875e6d79210cfc7f94aa35e75ec14d) | 2026-12-15 | fix(spu): plain mode only for routed lines; race tests cover enough o… | 5 | 4 SPU/SPURS/threads |
+| 🆕 new | [`5d03521e`](https://github.com/tekulvw/ps3recomp/commit/5d03521eb5e198f6d5fe940e62b97ab125b5154b) | 2026-12-15 | test(spu): run the quiet-lines LR race until it has covered enough gr… | 1 | 0 docs/tests/CI |
+| 🆕 new | [`502488af`](https://github.com/tekulvw/ps3recomp/commit/502488af6da8a72d7faaa591c2503f934af02f31) | 2026-12-15 | perf(spu): opt-in quiet coherence lines (PS3RECOMP_COH_QUIET_LINES) | 14 | 4 SPU/SPURS/threads |
+| 🆕 new | [`9ddf270b`](https://github.com/tekulvw/ps3recomp/commit/9ddf270b14e2896ed21c678bdc9e5a196f8e2cd3) | 2026-12-15 | test(ppu): keep sys_lwcond_wait extractable for the lwcond layout har… | 2 | 2 renderer/runtime |
+| 🆕 new | [`d1b37e00`](https://github.com/tekulvw/ps3recomp/commit/d1b37e00b647de8072c7a1a4ba9b528192c84992) | 2026-12-15 | test(ppu): declare clock_gettime for the VMX scale test under -std=c11 | 1 | 0 docs/tests/CI |
+| 🆕 new | [`9a3593fd`](https://github.com/tekulvw/ps3recomp/commit/9a3593fdfbd10c9ca45a2667bae81420adab92ca) | 2026-12-15 | perf(hle): opt-in limits on the automation mailboxes' file opens | 6 | 3 values a title reads |
+| 🆕 new | [`ad42e863`](https://github.com/tekulvw/ps3recomp/commit/ad42e863ad7ffa4a2254a16cca091a6bf7cb81be) | 2026-12-15 | perf(lv2): opt-in TSC deadline for sub-millisecond usleep on Windows … | 4 | 4 SPU/SPURS/threads |
+| 🆕 new | [`d0c7d9f2`](https://github.com/tekulvw/ps3recomp/commit/d0c7d9f25f6b06f6331735ec70525147a814ddce) | 2026-12-15 | perf(ppu): opt-in user-space fast path for sys_lwmutex (LWMUTEX_FAST=1) | 3 | 2 renderer/runtime |
+| 🆕 new | [`a64cc7fe`](https://github.com/tekulvw/ps3recomp/commit/a64cc7fe62933f40fe28de53fbdfa8c79a3e60b5) | 2026-12-15 | perf(ppu): scale VMX int<->float conversions without the C library's … | 3 | 2 renderer/runtime |
 | 🆕 new | [`361a8c1a`](https://github.com/tekulvw/ps3recomp/commit/361a8c1ac9dfe7058325eedf133b5ca57252ff78) | 2026-12-14 | perf(spu-lifter): opt-in --const-indirect lifts constant-target indir… | 3 | 1 other platforms, tools or lifter |
 | 🆕 new | [`7ac18cca`](https://github.com/tekulvw/ps3recomp/commit/7ac18ccaffd717a606ac3944e32c423a5051020d) | 2026-12-12 | perf(spurs): opt-in cheaper native job path: ready read, wake only a … | 8 | 4 SPU/SPURS/threads |
 | 🆕 new | [`8d077aaa`](https://github.com/tekulvw/ps3recomp/commit/8d077aaad84c44948757f9f54ee54755459712e6) | 2026-12-12 | test(spurs): link the latency statistics into the workload flag fixture | 1 | 0 docs/tests/CI |
