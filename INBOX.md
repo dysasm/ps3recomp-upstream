@@ -62,13 +62,15 @@ Not listed: none; 0 merge commits.
 
 ## soyjxck/ps3recomp
 
-### Pull requests: 1 to look at
+### Pull requests: 3 to look at
 
 Not listed: 12 closed upstream, untriaged, 1 in trunk.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
-| 🆕 new | [#14](https://github.com/soyjxck/ps3recomp/pull/14) | 2026-12-16 |  | aboba1414 | Vulkan: Mali/mobile GPU portability fixes and RSX_LOW_VRAM=1 | +128/-28, 3 files | 2 renderer/runtime |
+| 🆕 new | [#14](https://github.com/soyjxck/ps3recomp/pull/14) | 2026-12-16 |  | aboba1414 | Vulkan/ARM64: Mali/mobile portability fixes, VkRenderPass fallback, RSX_LOW_VRAM, EDS, NE… | +1011/-118, 10 files | 2 renderer/runtime |
+| 🆕 new | [#16](https://github.com/soyjxck/ps3recomp/pull/16) | 2026-12-16 |  | aboba1414 | Vulkan: prefer HDR10 PQ + metadata on Android and add HDR contrast/saturation | +47/-3, 3 files | 2 renderer/runtime |
+| 🆕 new | [#15](https://github.com/soyjxck/ps3recomp/pull/15) | 2026-12-16 |  | aboba1414 | Vulkan: expose rsx_present_movie_active() and harden Bink cinema crop detection | +46/-16, 2 files | 2 renderer/runtime |
 
 ### Releases: 0 to look at
 
@@ -593,12 +595,17 @@ Not listed: 2 triaged: merged; 172 merge commits.
 
 Not listed: none.
 
-### Commits on `main` not in the trunk: 109 to look at
+### Commits on `main` not in the trunk: 114 to look at
 
-Not listed: 1 triaged: merged; 95 merge commits.
+Not listed: 1 triaged: merged; 96 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`39f1af04`](https://github.com/tekulvw/ps3recomp/commit/39f1af043420d495ed1b1d9e63192dc9cdf7b289) | 2026-12-16 | docs(rsx): note inline submit at arrival as future work | 1 | 0 docs/tests/CI |
+| 🆕 new | [`bbae5646`](https://github.com/tekulvw/ps3recomp/commit/bbae5646d05c8a4b1e63a7ce99f999475b290990) | 2026-12-16 | fix(rsx): weak FIFO kick so backend-only fixtures still link | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`8c814c4f`](https://github.com/tekulvw/ps3recomp/commit/8c814c4f447457026460f610bb58661003cd4b11) | 2026-12-16 | feat(rsx): opt-in Vulkan queue-order deadline and arrival reservations | 11 | 2 renderer/runtime |
+| 🆕 new | [`a7a2256f`](https://github.com/tekulvw/ps3recomp/commit/a7a2256f57f39c08110bc650448ff1409c176813) | 2026-12-16 | feat(gcm): opt-in observer of ring-watch outcomes | 3 | 3 values a title reads |
+| 🆕 new | [`7c48bc8c`](https://github.com/tekulvw/ps3recomp/commit/7c48bc8ca0c2053a9d08ef92be8442c660f40f98) | 2026-12-16 | docs(rsx): design note for native queue order at a ring watch's arrival | 1 | 0 docs/tests/CI |
 | 🆕 new | [`5e8579b8`](https://github.com/tekulvw/ps3recomp/commit/5e8579b8df771e586d5898729e024bb0f0760f16) | 2026-12-16 | fix(np): answer sceNpDrmIsAvailable for the file, so a missing licenc… | 10 | 3 values a title reads |
 | 🆕 new | [`2a529ed3`](https://github.com/tekulvw/ps3recomp/commit/2a529ed3353628d4fa4fa22c61b3394565bec2bf) | 2026-12-16 | fix(audio): reopen the WASAPI output after device loss, and log the o… | 4 | 3 values a title reads |
 | 🆕 new | [`69ff0381`](https://github.com/tekulvw/ps3recomp/commit/69ff0381d7fc67c94a82b7fc1e5dc7031421b750) | 2026-12-16 | fix(spu-lifter): lean-calls closures follow transfers and skip dead code | 2 | 1 other platforms, tools or lifter |
