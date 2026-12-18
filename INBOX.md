@@ -62,26 +62,27 @@ Not listed: none; 0 merge commits.
 
 ## soyjxck/ps3recomp
 
-### Pull requests: 3 to look at
+### Pull requests: 0 to look at
 
-Not listed: 12 closed upstream, untriaged, 1 in trunk.
-
-| | PR | Updated | Draft | Author | Title | Size | Tier |
-|---|---|---|---|---|---|---|---|
-| 🆕 new | [#14](https://github.com/soyjxck/ps3recomp/pull/14) | 2026-12-16 |  | aboba1414 | Vulkan/ARM64: Mali/mobile portability fixes, VkRenderPass fallback, RSX_LOW_VRAM, EDS, NE… | +1011/-118, 10 files | 2 renderer/runtime |
-| 🆕 new | [#16](https://github.com/soyjxck/ps3recomp/pull/16) | 2026-12-16 |  | aboba1414 | Vulkan: prefer HDR10 PQ + metadata on Android and add HDR contrast/saturation | +47/-3, 3 files | 2 renderer/runtime |
-| 🆕 new | [#15](https://github.com/soyjxck/ps3recomp/pull/15) | 2026-12-16 |  | aboba1414 | Vulkan: expose rsx_present_movie_active() and harden Bink cinema crop detection | +46/-16, 2 files | 2 renderer/runtime |
+Not listed: 15 closed upstream, untriaged, 1 in trunk.
 
 ### Releases: 0 to look at
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 134 to look at
+### Commits on `master` not in the trunk: 141 to look at
 
-Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 29 merge commits.
+Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 32 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`63248ed7`](https://github.com/soyjxck/ps3recomp/commit/63248ed747efcf9dc90b1a66848e30447cb39e22) | 2026-12-16 | Vulkan/RSX: allow RSX_SCALE down to 0.25 and explicit RSX_ASYNC_THREA… | 3 | 2 renderer/runtime |
+| 🆕 new | [`89b93d35`](https://github.com/soyjxck/ps3recomp/commit/89b93d353eb4c92987126cb3afe028dcc691d943) | 2026-12-16 | Vulkan: add classic VkRenderPass/VkFramebuffer fallback for Vulkan 1.… | 4 | 2 renderer/runtime |
+| 🆕 new | [`b8a11baf`](https://github.com/soyjxck/ps3recomp/commit/b8a11baff437f26847d6ac50c2a1234f532d88d5) | 2026-12-16 | Vulkan/ARM64: add NEON vertex decode, Extended Dynamic State, 80ms sh… | 8 | 2 renderer/runtime |
+| 🆕 new | [`e0d9e31e`](https://github.com/soyjxck/ps3recomp/commit/e0d9e31e83a38e971a08e39315c94386c3d4b902) | 2026-12-16 | Vulkan: prefer HDR10 PQ + metadata on Android and add HDR contrast/sa… | 3 | 2 renderer/runtime |
+| 🆕 new | [`5d384cb6`](https://github.com/soyjxck/ps3recomp/commit/5d384cb616eee790e7baed8482181092a36a9c9f) | 2026-12-16 | Vulkan: harden ultrawide Bink cinema crop detection and retention | 1 | 2 renderer/runtime |
+| 🆕 new | [`73c2242b`](https://github.com/soyjxck/ps3recomp/commit/73c2242bc15784028b8ae01f3d799af955ad1243) | 2026-12-16 | Vulkan: expose rsx_present_movie_active() for active video frames | 2 | 2 renderer/runtime |
+| 🆕 new | [`3488899c`](https://github.com/soyjxck/ps3recomp/commit/3488899cc69e343e56327d4f4791da37abb2dbbb) | 2026-12-16 | Vulkan: Mali/portable GPU compatibility fixes and RSX_LOW_VRAM mode | 3 | 2 renderer/runtime |
 | 🆕 new | [`5230abf9`](https://github.com/soyjxck/ps3recomp/commit/5230abf93d197e1431556d20bf12dda9ab217d34) | 2026-12-15 | Read the HUD movie band in one snapshot and bound luma sampling | 2 | 2 renderer/runtime |
 | 🆕 new | [`fd148641`](https://github.com/soyjxck/ps3recomp/commit/fd148641aae76c2526016563fa5c549055fe9cb9) | 2026-12-15 | Vulkan: relax CGI movie bar blackness threshold for lifted black bars | 1 | 2 renderer/runtime |
 | 🆕 new | [`d51e3c04`](https://github.com/soyjxck/ps3recomp/commit/d51e3c04cad1343019c13b04f5fad09314581bf3) | 2026-12-14 | Vulkan: ultrawide CGI/Bink movie crop with subtitle band, present_las… | 3 | 2 renderer/runtime |
