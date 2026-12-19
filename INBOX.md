@@ -6,12 +6,14 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 39 to look at
+### Pull requests: 41 to look at
 
 Not listed: 620 in trunk, 142 closed upstream, untriaged, 33 triaged: merged, 23 triaged: evaluate, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#938](https://github.com/sp00nznet/ps3recomp/pull/938) | 2026-12-18 |  | kannibalk1w1 | Vulkan: render scale 1-4x, GPU depth-as-colour, GPU surface copies, FXAA, and draw-engine… | +2001/-58, 12 files | 3 values a title reads |
+| 🆕 new | [#937](https://github.com/sp00nznet/ps3recomp/pull/937) | 2026-12-18 |  | kannibalk1w1 | cellPad/Vulkan: serialise SDL pad calls with the window's event pump (Steam Deck crash) | +35/-0, 2 files | 3 values a title reads |
 | 🆕 new | [#936](https://github.com/sp00nznet/ps3recomp/pull/936) | 2026-12-15 |  | undecuple | spu_lifter: a function that falls off its lifted range exits to the dispatcher | +142/-1, 3 files | 1 other platforms, tools or lifter |
 | 🆕 new | [#934](https://github.com/sp00nznet/ps3recomp/pull/934) | 2026-12-13 |  | riverzhou | diag: add three opt-in observation switches for SPU<->PPU data flow | +67/-2, 2 files | 4 SPU/SPURS/threads |
 | 🆕 new | [#933](https://github.com/sp00nznet/ps3recomp/pull/933) | 2026-12-13 |  | xuxinsss | D3D12: reuse fragment HLSL across pipeline state variants | +167/-2, 4 files | 2 renderer/runtime |
@@ -70,12 +72,19 @@ Not listed: 15 closed upstream, untriaged, 1 in trunk.
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 141 to look at
+### Commits on `master` not in the trunk: 148 to look at
 
-Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 32 merge commits.
+Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 33 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`d642b724`](https://github.com/soyjxck/ps3recomp/commit/d642b724478c002b6cc39994ada00269dc37f6e0) | 2026-12-18 | Keep exact motion matches at the pairing margin | 2 | 2 renderer/runtime |
+| 🆕 new | [`f9ce4059`](https://github.com/soyjxck/ps3recomp/commit/f9ce4059a64f66852efe8eecc7991751ce831a15) | 2026-12-18 | Vulkan: apply dynamic resolution steps at the next present | 1 | 2 renderer/runtime |
+| 🆕 new | [`3213cd37`](https://github.com/soyjxck/ps3recomp/commit/3213cd371af9e3977f2a5f7d8038d40318039610) | 2026-12-18 | Cache the Windows unwind decision separately on each SPU worker | 1 | 4 SPU/SPURS/threads |
+| 🆕 new | [`b40bc116`](https://github.com/soyjxck/ps3recomp/commit/b40bc11616b7828f6a7a7256967fe46f58983d22) | 2026-12-17 | Object motion: a settled pile does not take its neighbour's place. | 3 | 2 renderer/runtime |
+| 🆕 new | [`f0806dcb`](https://github.com/soyjxck/ps3recomp/commit/f0806dcbaba71e864af27f8b8ce1860e7e710f74) | 2026-12-17 | Publish the SPU longjmp CFG decision once it is known. | 1 | 4 SPU/SPURS/threads |
+| 🆕 new | [`03c9553d`](https://github.com/soyjxck/ps3recomp/commit/03c9553d6d7a1c8af086d227048946a39ad4066d) | 2026-12-17 | Keep the SPU longjmp's frame when Control Flow Guard is on. | 3 | 4 SPU/SPURS/threads |
+| 🆕 new | [`91d7fa00`](https://github.com/soyjxck/ps3recomp/commit/91d7fa001ba1dc827d9b39c1e9dc1ab29cd02df8) | 2026-12-17 | Object motion: a piled prop keeps its own last place. | 3 | 2 renderer/runtime |
 | 🆕 new | [`63248ed7`](https://github.com/soyjxck/ps3recomp/commit/63248ed747efcf9dc90b1a66848e30447cb39e22) | 2026-12-16 | Vulkan/RSX: allow RSX_SCALE down to 0.25 and explicit RSX_ASYNC_THREA… | 3 | 2 renderer/runtime |
 | 🆕 new | [`89b93d35`](https://github.com/soyjxck/ps3recomp/commit/89b93d353eb4c92987126cb3afe028dcc691d943) | 2026-12-16 | Vulkan: add classic VkRenderPass/VkFramebuffer fallback for Vulkan 1.… | 4 | 2 renderer/runtime |
 | 🆕 new | [`b8a11baf`](https://github.com/soyjxck/ps3recomp/commit/b8a11baff437f26847d6ac50c2a1234f532d88d5) | 2026-12-16 | Vulkan/ARM64: add NEON vertex decode, Extended Dynamic State, 80ms sh… | 8 | 2 renderer/runtime |
