@@ -6,12 +6,17 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 41 to look at
+### Pull requests: 46 to look at
 
 Not listed: 620 in trunk, 142 closed upstream, untriaged, 33 triaged: merged, 23 triaged: evaluate, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#943](https://github.com/sp00nznet/ps3recomp/pull/943) | 2026-12-20 |  | xuxinsss | SPU: Allow byte-exact reuse of cached workload fingerprints | +25/-0, 1 files | 4 SPU/SPURS/threads |
+| 🆕 new | [#942](https://github.com/sp00nznet/ps3recomp/pull/942) | 2026-12-20 |  | xuxinsss | PPU: Add opt-in packed VMX floating-point add, subtract and multiply-add | +70/-0, 2 files | 2 renderer/runtime |
+| 🆕 new | [#941](https://github.com/sp00nznet/ps3recomp/pull/941) | 2026-12-19 |  | arithon-f | video/metal: pump AppKit events on main thread instead of dispatch_sync | +14/-8, 2 files | 1 other platforms, tools or lifter |
+| 🆕 new | [#940](https://github.com/sp00nznet/ps3recomp/pull/940) | 2026-12-19 |  | arithon-f | gen_hle_nids: emit PPC64 ELFv1 ctx wrappers for float/double HLE exports | +357/-15, 2 files | 1 other platforms, tools or lifter |
+| 🆕 new | [#939](https://github.com/sp00nznet/ps3recomp/pull/939) | 2026-12-19 |  | arithon-f | sceNpTrophy: byte-swap guest struct fields in GetGameInfo and GetTrophyInfo | +38/-11, 2 files | 3 values a title reads |
 | 🆕 new | [#938](https://github.com/sp00nznet/ps3recomp/pull/938) | 2026-12-18 |  | kannibalk1w1 | Vulkan: render scale 1-4x, GPU depth-as-colour, GPU surface copies, FXAA, and draw-engine… | +2001/-58, 12 files | 3 values a title reads |
 | 🆕 new | [#937](https://github.com/sp00nznet/ps3recomp/pull/937) | 2026-12-18 |  | kannibalk1w1 | cellPad/Vulkan: serialise SDL pad calls with the window's event pump (Steam Deck crash) | +35/-0, 2 files | 3 values a title reads |
 | 🆕 new | [#936](https://github.com/sp00nznet/ps3recomp/pull/936) | 2026-12-15 |  | undecuple | spu_lifter: a function that falls off its lifted range exits to the dispatcher | +142/-1, 3 files | 1 other platforms, tools or lifter |
@@ -72,12 +77,23 @@ Not listed: 15 closed upstream, untriaged, 1 in trunk.
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 148 to look at
+### Commits on `master` not in the trunk: 159 to look at
 
 Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 33 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`e7931ceb`](https://github.com/soyjxck/ps3recomp/commit/e7931ceb01500208c8952565adfbee4681729e73) | 2026-12-19 | Reduce enemy interpolation artifacts and support FSR frame generation… | 60 | 2 renderer/runtime |
+| 🆕 new | [`cce9d93c`](https://github.com/soyjxck/ps3recomp/commit/cce9d93c447e2ead7d39561b000f0b5feaf9530c) | 2026-12-19 | Keep guest callback reservations visible with stable reusable contexts | 3 | 2 renderer/runtime |
+| 🆕 new | [`df02ec42`](https://github.com/soyjxck/ps3recomp/commit/df02ec42790e6d07d3bf766eba92a6ce8a814cf3) | 2026-12-19 | Race both lifted load-reserve widths against a line writer without te… | 2 | 0 docs/tests/CI |
+| 🆕 new | [`8e71cea1`](https://github.com/soyjxck/ps3recomp/commit/8e71cea11554d20e009ac502e01d9ee4265ef563) | 2026-12-19 | Publish PPU reservations before reads and fence SPU line invalidation | 3 | 2 renderer/runtime |
+| 🆕 new | [`a8456ebe`](https://github.com/soyjxck/ps3recomp/commit/a8456ebec5a6bcfda387c08a21ff46c6299a47a1) | 2026-12-19 | Check Metal fallback depth dimensions for frame-size draws at native … | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`73f70e93`](https://github.com/soyjxck/ps3recomp/commit/73f70e93f3a18fcc6da2fb87b2d52ac22f600abc) | 2026-12-19 | Honor zero warmup threads and warn on excess draw batches | 2 | 2 renderer/runtime |
+| 🆕 new | [`e9e9418c`](https://github.com/soyjxck/ps3recomp/commit/e9e9418cf2c616bd316418e1a137a2f2fc0bf6f3) | 2026-12-19 | Recycle guest TLS and mutex slots, honor timed waits and guard VM and… | 7 | 3 values a title reads |
+| 🆕 new | [`d81fd505`](https://github.com/soyjxck/ps3recomp/commit/d81fd505e9df1a48cc0c9c050011265f56fba9ca) | 2026-12-19 | Retire renderer snapshots safely, refresh state and recover lost audi… | 9 | 3 values a title reads |
+| 🆕 new | [`79c0839c`](https://github.com/soyjxck/ps3recomp/commit/79c0839c21afe59cdae653bbb28b7ab4107bbc1e) | 2026-12-19 | Use per-draw Vulkan depth for temporal upscaling and skip unconverted… | 2 | 2 renderer/runtime |
+| 🆕 new | [`60102815`](https://github.com/soyjxck/ps3recomp/commit/601028153fc82ac91cacc2bdcaf12fbeeb72ccd3) | 2026-12-19 | Stage complete save slots, recover interrupted swaps and preserve tro… | 5 | 3 values a title reads |
+| 🆕 new | [`2a68387b`](https://github.com/soyjxck/ps3recomp/commit/2a68387be77ad200b4fa54a22078d7a90738f3fd) | 2026-12-19 | Expose pre-game controller polling and a host-only button remap hook | 2 | 3 values a title reads |
 | 🆕 new | [`d642b724`](https://github.com/soyjxck/ps3recomp/commit/d642b724478c002b6cc39994ada00269dc37f6e0) | 2026-12-18 | Keep exact motion matches at the pairing margin | 2 | 2 renderer/runtime |
 | 🆕 new | [`f9ce4059`](https://github.com/soyjxck/ps3recomp/commit/f9ce4059a64f66852efe8eecc7991751ce831a15) | 2026-12-18 | Vulkan: apply dynamic resolution steps at the next present | 1 | 2 renderer/runtime |
 | 🆕 new | [`3213cd37`](https://github.com/soyjxck/ps3recomp/commit/3213cd371af9e3977f2a5f7d8038d40318039610) | 2026-12-18 | Cache the Windows unwind decision separately on each SPU worker | 1 | 4 SPU/SPURS/threads |
