@@ -6,12 +6,14 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 60 to look at
+### Pull requests: 62 to look at
 
 Not listed: 620 in trunk, 148 closed upstream, untriaged, 33 triaged: merged, 23 triaged: evaluate, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#965](https://github.com/sp00nznet/ps3recomp/pull/965) | 2026-12-22 |  | undecuple | network: vendor the open-net v0.18.1 client; np_psnr peer table, relay source and relay s… | +3253/-165, 16 files | 3 values a title reads |
+| 🆕 new | [#964](https://github.com/sp00nznet/ps3recomp/pull/964) | 2026-12-22 |  | Pepe424 | cellAudio: implement cellAudioSetPortLevel and PORTATTR_INITLEVEL; 0 mutes | +135/-3, 4 files | 3 values a title reads |
 | 🆕 new | [#961](https://github.com/sp00nznet/ps3recomp/pull/961) | 2026-12-21 |  | xuxinsss | D3D12: validate sampler hints and track unnormalized units during binding | +2241/-279, 28 files | 2 renderer/runtime |
 | 🆕 new | [#957](https://github.com/sp00nznet/ps3recomp/pull/957) | 2026-12-21 |  | xuxinsss | D3D12: preserve fragment variants and reuse byte-verified short program digests | +2041/-217, 25 files | 2 renderer/runtime |
 | 🆕 new | [#951](https://github.com/sp00nznet/ps3recomp/pull/951) | 2026-12-21 |  | xuxinsss | SPURS: Add opt-in ordered job execution with DMA hazard checks and a PPU store observer | +5102/-318, 60 files | 4 SPU/SPURS/threads |
