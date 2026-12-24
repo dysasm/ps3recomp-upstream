@@ -6,12 +6,18 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 62 to look at
+### Pull requests: 68 to look at
 
 Not listed: 620 in trunk, 148 closed upstream, untriaged, 33 triaged: merged, 23 triaged: evaluate, 22 triaged: covered, 4 triaged: watching, 3 triaged: rejected.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#971](https://github.com/sp00nznet/ps3recomp/pull/971) | 2026-12-24 |  | locossaurorex | spu: reject DMA ranges crossing guard pages | +210/-0, 6 files | 4 SPU/SPURS/threads |
+| 🆕 new | [#970](https://github.com/sp00nznet/ps3recomp/pull/970) | 2026-12-24 |  | locossaurorex | ppu: always take the lock-line lock around stwcx/stdcx | +51/-28, 4 files | 2 renderer/runtime |
+| 🆕 new | [#969](https://github.com/sp00nznet/ps3recomp/pull/969) | 2026-12-24 |  | locossaurorex | rsx: upload signed 8-bit textures as SNORM | +85/-10, 5 files | 2 renderer/runtime |
+| 🆕 new | [#968](https://github.com/sp00nznet/ps3recomp/pull/968) | 2026-12-24 |  | locossaurorex | rsx: apply alpha test to fixed-function draws | +46/-5, 2 files | 2 renderer/runtime |
+| 🆕 new | [#967](https://github.com/sp00nznet/ps3recomp/pull/967) | 2026-12-24 |  | locossaurorex | rsx: map convolution filters to linear sampling | +45/-14, 5 files | 2 renderer/runtime |
+| 🆕 new | [#966](https://github.com/sp00nznet/ps3recomp/pull/966) | 2026-12-24 |  | locossaurorex | rsx: decode alpha reference by surface format code | +17/-4, 2 files | 2 renderer/runtime |
 | 🆕 new | [#965](https://github.com/sp00nznet/ps3recomp/pull/965) | 2026-12-22 |  | undecuple | network: vendor the open-net v0.18.1 client; np_psnr peer table, relay source and relay s… | +3253/-165, 16 files | 3 values a title reads |
 | 🆕 new | [#964](https://github.com/sp00nznet/ps3recomp/pull/964) | 2026-12-22 |  | Pepe424 | cellAudio: implement cellAudioSetPortLevel and PORTATTR_INITLEVEL; 0 mutes | +135/-3, 4 files | 3 values a title reads |
 | 🆕 new | [#961](https://github.com/sp00nznet/ps3recomp/pull/961) | 2026-12-21 |  | xuxinsss | D3D12: validate sampler hints and track unnormalized units during binding | +2241/-279, 28 files | 2 renderer/runtime |
@@ -85,20 +91,25 @@ Not listed: none; 0 merge commits.
 
 ## soyjxck/ps3recomp
 
-### Pull requests: 0 to look at
+### Pull requests: 1 to look at
 
 Not listed: 15 closed upstream, untriaged, 1 in trunk.
+
+| | PR | Updated | Draft | Author | Title | Size | Tier |
+|---|---|---|---|---|---|---|---|
+| 🆕 new | [#17](https://github.com/soyjxck/ps3recomp/pull/17) | 2026-12-24 |  | Kyson8 | Cover a near-full Direct3D 12 viewport so the last column is drawn | +5/-0, 1 files | 2 renderer/runtime |
 
 ### Releases: 0 to look at
 
 Not listed: none.
 
-### Commits on `master` not in the trunk: 159 to look at
+### Commits on `master` not in the trunk: 160 to look at
 
 Not listed: 53 triaged: merged, 31 triaged: evaluate, 16 triaged: rejected, 6 triaged: covered; 33 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`3991301e`](https://github.com/soyjxck/ps3recomp/commit/3991301e4d8b164cc9d6bfa5c2c8d0eccb589cfd) | 2026-12-22 | Initialize console save roots before recovery and diagnose save I/O f… | 3 | 3 values a title reads |
 | 🆕 new | [`2335d5c8`](https://github.com/soyjxck/ps3recomp/commit/2335d5c84fc86557adbf16ac5af05b91788460d9) | 2026-12-19 | Reduce enemy interpolation artifacts and support FSR frame generation… | 60 | 2 renderer/runtime |
 | 🆕 new | [`652e7915`](https://github.com/soyjxck/ps3recomp/commit/652e79154a47880e0b2a9f7fe6d82b346d46a6db) | 2026-12-19 | Keep guest callback reservations visible with stable reusable contexts | 3 | 2 renderer/runtime |
 | 🆕 new | [`7f01a693`](https://github.com/soyjxck/ps3recomp/commit/7f01a693fe66f7df0152c82e9cf34405b6d87aaf) | 2026-12-19 | Race both lifted load-reserve widths against a line writer without te… | 2 | 0 docs/tests/CI |
