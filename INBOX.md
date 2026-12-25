@@ -648,12 +648,14 @@ Not listed: 2 triaged: merged; 172 merge commits.
 
 Not listed: none.
 
-### Commits on `main` not in the trunk: 114 to look at
+### Commits on `main` not in the trunk: 116 to look at
 
-Not listed: 1 triaged: merged; 96 merge commits.
+Not listed: 1 triaged: merged; 97 merge commits.
 
 | | Commit | Date | Title | Files | Tier |
 |---|---|---|---|---|---|
+| 🆕 new | [`a151fde6`](https://github.com/tekulvw/ps3recomp/commit/a151fde6bb6cd8ddd36e29b9782099b7bc014c41) | 2026-12-24 | docs(rsx): say which texture writes still show late | 2 | 2 renderer/runtime |
+| 🆕 new | [`ade2cfec`](https://github.com/tekulvw/ps3recomp/commit/ade2cfecbedec2c3ce95f58b679660ee044fd85a) | 2026-12-24 | fix(rsx): show a small texture write in the picture it is made for | 3 | 2 renderer/runtime |
 | 🆕 new | [`39f1af04`](https://github.com/tekulvw/ps3recomp/commit/39f1af043420d495ed1b1d9e63192dc9cdf7b289) | 2026-12-16 | docs(rsx): note inline submit at arrival as future work | 1 | 0 docs/tests/CI |
 | 🆕 new | [`bbae5646`](https://github.com/tekulvw/ps3recomp/commit/bbae5646d05c8a4b1e63a7ce99f999475b290990) | 2026-12-16 | fix(rsx): weak FIFO kick so backend-only fixtures still link | 1 | 1 other platforms, tools or lifter |
 | 🆕 new | [`8c814c4f`](https://github.com/tekulvw/ps3recomp/commit/8c814c4f447457026460f610bb58661003cd4b11) | 2026-12-16 | feat(rsx): opt-in Vulkan queue-order deadline and arrival reservations | 11 | 2 renderer/runtime |
