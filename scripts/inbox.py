@@ -32,7 +32,6 @@ import hashlib
 import json
 import pathlib
 import subprocess
-import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OPEN_VERDICTS = frozenset({"candidate", "evaluate", "watching"})
@@ -61,9 +60,7 @@ def verify_trunk_identity(ce, expected_trunk):
     ok, url = git_try(ce, "remote", "get-url", "origin")
     if not ok or not url:
         raise SystemExit(f"inbox: CE clone at {ce} has no origin remote; expected {expected_trunk}")
-    norm = url.rstrip("/")
-    if norm.endswith(".git"):
-        norm = norm[:-4]
+    norm = url.rstrip("/").removesuffix(".git")
     if not norm.lower().endswith("/" + expected_trunk.lower()) and not norm.lower().endswith(":" + expected_trunk.lower()):
         raise SystemExit(f"inbox: CE origin '{url}' does not match config.json trunk '{expected_trunk}'")
 
