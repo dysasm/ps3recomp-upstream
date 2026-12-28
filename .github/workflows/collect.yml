@@ -38,9 +38,9 @@ jobs:
         run: python3 tests/test_inbox.py
 
       - name: Check out the trunk with upstream branches
-        env:
-          TRUNK: ${{ github.repository_owner }}/ps3recomp-ce
         run: |
+          TRUNK="$(jq -r '.trunk' config.json)"
+          test -n "$TRUNK" && test "$TRUNK" != "null"
           git clone --quiet --no-tags "https://github.com/$TRUNK" .ce
           jq -r '.sources[] | "\(.owner) \(.name) \(.branch)"' config.json | while read -r owner name branch; do
             git -C .ce fetch --quiet --no-tags "https://github.com/$owner/$name" "+refs/heads/$branch:refs/upstream/$owner"
