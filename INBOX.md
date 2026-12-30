@@ -1,17 +1,24 @@
 # Upstream inbox
 
-What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps3recomp, mario910/ps3recomp, Ariq139/ps3recomp` have that `dysasm/ps3recomp-ce` (at `b3f71782`) has neither taken nor triaged. Generated daily by `scripts/inbox.py`; do not edit. Verdicts live in the trunk's `docs/upstream/triage.jsonl`, open work in its `docs/upstream/QUEUE.md`. Triage rules: [AGENTS.md](AGENTS.md).
+What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps3recomp, mario910/ps3recomp, Ariq139/ps3recomp` have that `dysasm/ps3recomp-ce` (at `59e4dda8`) has neither taken nor triaged. Generated daily by `scripts/inbox.py`; do not edit. Verdicts live in the trunk's `docs/upstream/triage.jsonl`, open work in its `docs/upstream/QUEUE.md`. Triage rules: [AGENTS.md](AGENTS.md).
 
 🆕 new · 🔁 updated, closed, merged, or landed in trunk since its verdict. Tier: a hint from the files touched (0 docs/tests … 4 SPU/SPURS/threads; the trunk's `.agents/skills/pr-review` has the real tiers).
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 5 to look at
+### Pull requests: 12 to look at
 
-Not listed: 620 in trunk, 148 closed upstream, untriaged, 96 triaged: merged, 35 triaged: covered, 8 triaged: rejected, 6 triaged: evaluate, 4 triaged: watching.
+Not listed: 620 in trunk, 148 closed upstream, untriaged, 96 triaged: merged, 35 triaged: covered, 8 triaged: rejected, 5 triaged: evaluate, 4 triaged: watching.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#980](https://github.com/sp00nznet/ps3recomp/pull/980) | 2026-12-29 |  | kannibalk1w1 | cellFs, sys_fs: replacement game files from a mods folder (PS3_MODS_ROOT) | +405/-0, 6 files | 3 values a title reads |
+| 🆕 new | [#979](https://github.com/sp00nznet/ps3recomp/pull/979) | 2026-12-29 |  | kannibalk1w1 | cellPad (SDL): poll and rumble on an input thread | +331/-27, 9 files | 3 values a title reads |
+| 🆕 new | [#978](https://github.com/sp00nznet/ps3recomp/pull/978) | 2026-12-29 |  | kannibalk1w1 | Vulkan and draw engine: less waiting and less CPU per draw (builds on #938) | +2587/-94, 25 files | 3 values a title reads |
+| 🆕 new | [#977](https://github.com/sp00nznet/ps3recomp/pull/977) | 2026-12-29 |  | kannibalk1w1 | Draw engine: surface corners, per-channel clears, no adding onto last frame's picture | +2327/-62, 25 files | 3 values a title reads |
+| 🔁 updated | [#938](https://github.com/sp00nznet/ps3recomp/pull/938) | 2026-12-29 |  | kannibalk1w1 | Vulkan: render scale 1-4x, GPU depth-as-colour, GPU surface copies, FXAA, and draw-engine… | +2013/-58, 24 files | 3 values a title reads |
+| 🆕 new | [#976](https://github.com/sp00nznet/ps3recomp/pull/976) | 2026-12-29 |  | kannibalk1w1 | sceNpTrophy: host hook for unlocks, and the unlock time | +40/-0, 3 files | 3 values a title reads |
+| 🆕 new | [#975](https://github.com/sp00nznet/ps3recomp/pull/975) | 2026-12-29 |  | kannibalk1w1 | ppu_lifter: vperm as a helper, two shuffles with SSSE3 | +76/-9, 2 files | 1 other platforms, tools or lifter |
 | 🆕 new | [#974](https://github.com/sp00nznet/ps3recomp/pull/974) | 2026-12-27 |  | manueltarouca | Template frame clock: present each flip once | +65/-1, 2 files | 0 docs/tests/CI |
 | 🔁 updated | [#884](https://github.com/sp00nznet/ps3recomp/pull/884) | 2026-12-13 |  | xuxinsss | SPURS: keep event bindings tied to the attached queue incarnation | +3419/-322, 48 files | 4 SPU/SPURS/threads |
 | 🔁 updated | [#883](https://github.com/sp00nznet/ps3recomp/pull/883) | 2026-12-13 |  | xuxinsss | SPURS: route user events by their captured instance owner | +2972/-318, 40 files | 4 SPU/SPURS/threads |
