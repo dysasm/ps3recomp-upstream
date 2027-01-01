@@ -6,12 +6,15 @@ What `sp00nznet/ps3recomp, soyjxck/ps3recomp, JonathanDC64/ps3recomp, tekulvw/ps
 
 ## sp00nznet/ps3recomp
 
-### Pull requests: 12 to look at
+### Pull requests: 15 to look at
 
 Not listed: 620 in trunk, 148 closed upstream, untriaged, 96 triaged: merged, 35 triaged: covered, 8 triaged: rejected, 5 triaged: evaluate, 4 triaged: watching.
 
 | | PR | Updated | Draft | Author | Title | Size | Tier |
 |---|---|---|---|---|---|---|---|
+| 🆕 new | [#983](https://github.com/sp00nznet/ps3recomp/pull/983) | 2027-01-01 |  | sp00nznet | v0.22.0: unify 67 open PRs | +18469/-1889, 218 files | 4 SPU/SPURS/threads (files truncated) |
+| 🆕 new | [#982](https://github.com/sp00nznet/ps3recomp/pull/982) | 2026-12-31 |  | kannibalk1w1 | cellPad: rumble strength setting (PS3RECOMP_PAD_RUMBLE) | +38/-2, 2 files | 3 values a title reads |
+| 🆕 new | [#981](https://github.com/sp00nznet/ps3recomp/pull/981) | 2026-12-31 |  | kannibalk1w1 | Vulkan and draw engine: no GPU wait at a frame's end, shared soft-particle depth (builds … | +2839/-134, 28 files | 3 values a title reads |
 | 🆕 new | [#980](https://github.com/sp00nznet/ps3recomp/pull/980) | 2026-12-29 |  | kannibalk1w1 | cellFs, sys_fs: replacement game files from a mods folder (PS3_MODS_ROOT) | +405/-0, 6 files | 3 values a title reads |
 | 🆕 new | [#979](https://github.com/sp00nznet/ps3recomp/pull/979) | 2026-12-29 |  | kannibalk1w1 | cellPad (SDL): poll and rumble on an input thread | +331/-27, 9 files | 3 values a title reads |
 | 🆕 new | [#978](https://github.com/sp00nznet/ps3recomp/pull/978) | 2026-12-29 |  | kannibalk1w1 | Vulkan and draw engine: less waiting and less CPU per draw (builds on #938) | +2587/-94, 25 files | 3 values a title reads |
@@ -25,13 +28,51 @@ Not listed: 620 in trunk, 148 closed upstream, untriaged, 96 triaged: merged, 35
 | 🔁 updated | [#786](https://github.com/sp00nznet/ps3recomp/pull/786) | 2026-12-13 |  | xuxinsss | spurs: implement Task2 creation, join, and taskset teardown | +2024/-189, 22 files | 4 SPU/SPURS/threads |
 | 🔁 updated | [#887](https://github.com/sp00nznet/ps3recomp/pull/887) | 2026-12-13 |  | xuxinsss | D3D12: refresh sampled current-depth snapshots before drawing | +635/-132, 12 files | 1 other platforms, tools or lifter |
 
-### Releases: 0 to look at
+### Releases: 1 to look at
 
 Not listed: 11 in trunk.
 
-### Commits on `master` not in the trunk: 0 to look at
+| | Tag | Date | Name |
+|---|---|---|---|
+| 🆕 new | [v0.21.0](https://github.com/sp00nznet/ps3recomp/releases/tag/v0.21.0) | 2027-01-01 | v0.21.0 — "Forty-Four" |
 
-Not listed: none; 0 merge commits.
+### Commits on `master` not in the trunk: 31 to look at
+
+Not listed: none; 45 merge commits.
+
+| | Commit | Date | Title | Files | Tier |
+|---|---|---|---|---|---|
+| 🆕 new | [`af9fe0f9`](https://github.com/sp00nznet/ps3recomp/commit/af9fe0f94f0880bd6a5f168d011d075d8016258a) | 2027-01-01 | README: v0.21.0 notes, drop a claim about the held PRs | 1 | 0 docs/tests/CI |
+| 🆕 new | [`feb407b7`](https://github.com/sp00nznet/ps3recomp/commit/feb407b77099b3f5ca1a3b07b3127e0f1109b55d) | 2027-01-01 | release.yml: install glslang before the tool tests | 1 | 0 docs/tests/CI |
+| 🆕 new | [`73a7686d`](https://github.com/sp00nznet/ps3recomp/commit/73a7686da684051338252f0bbff151c2bd18402b) | 2027-01-01 | tests: gate the job-chain claim-order check on events, not sleeps | 1 | 0 docs/tests/CI |
+| 🆕 new | [`759475f3`](https://github.com/sp00nznet/ps3recomp/commit/759475f3863f7286c546f19740f8896d588b1226) | 2027-01-01 | tests: give the PRX stack-argument fixture the two symbols the call t… | 1 | 0 docs/tests/CI |
+| 🆕 new | [`12cba1ab`](https://github.com/sp00nznet/ps3recomp/commit/12cba1abde54b07a7415eb254620b341b3b23d46) | 2026-12-07 | CMake: project version 0.21.0 | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`6391b08e`](https://github.com/sp00nznet/ps3recomp/commit/6391b08ee16e68aacb6538632b8e8ac2999280a4) | 2026-12-07 | v0.21.0 docs: drop #833, #857, #858 (pulled after the gate A/B) | 2 | 0 docs/tests/CI |
+| 🆕 new | [`5ab27e0c`](https://github.com/sp00nznet/ps3recomp/commit/5ab27e0c62d4ab950cb87be513cf306ab885a972) | 2026-12-07 | CONTRIBUTORS: #823 is fully fixed by #844 + #852 | 1 | 0 docs/tests/CI |
+| 🆕 new | [`cd0601e7`](https://github.com/sp00nznet/ps3recomp/commit/cd0601e77e5c5124f41abd6781ff1999f3ce13fb) | 2026-12-07 | v0.21.0: changelog, contributor credits, community ports (#849) | 2 | 0 docs/tests/CI |
+| 🆕 new | [`624ef00e`](https://github.com/sp00nznet/ps3recomp/commit/624ef00e3151e8744c111a40fa3df1bf9976748c) | 2026-12-07 | CI: run #716's spu_shufb test (SSE4.1 on Linux, NEON on macOS) | 2 | 0 docs/tests/CI |
+| 🆕 new | [`ffd8b820`](https://github.com/sp00nznet/ps3recomp/commit/ffd8b82057171c8402e034fd284b7896ab4308b0) | 2026-11-29 | video/metal: add persistent MTLBinaryArchive pipeline cache and PS3RE… | 1 | 1 other platforms, tools or lifter |
+| 🆕 new | [`0efb556e`](https://github.com/sp00nznet/ps3recomp/commit/0efb556e983d0a8ad66c227b43e42108f6b67c4f) | 2026-11-28 | D3D12: expand non-indexed guest points with selected sprite coordinates | 9 | 2 renderer/runtime |
+| 🆕 new | [`324f3a50`](https://github.com/sp00nznet/ps3recomp/commit/324f3a5016e0a3d3127afc479e6ea3352fba0c5b) | 2026-11-28 | Vulkan: honor guest point size and selected sprite coordinates | 11 | 2 renderer/runtime |
+| 🆕 new | [`a184a226`](https://github.com/sp00nznet/ps3recomp/commit/a184a226be42baf937bf3a288e14b859e1ecf8d9) | 2026-11-28 | Keep PPU priority fixture guard pages inside owned guest memory | 2 | 0 docs/tests/CI |
+| 🆕 new | [`3d12040f`](https://github.com/sp00nznet/ps3recomp/commit/3d12040f947295d5398ac589c72482c19c3ebb24) | 2026-11-28 | Test PPU priority-start exit decisions independently of host latency | 3 | 0 docs/tests/CI |
+| 🆕 new | [`655e3c96`](https://github.com/sp00nznet/ps3recomp/commit/655e3c96049df8e3ab31613ec3326dcdfb5b88f8) | 2026-11-28 | Publish PM benchmark hop completion before waking the next worker | 4 | 0 docs/tests/CI |
+| 🆕 new | [`ed36548e`](https://github.com/sp00nznet/ps3recomp/commit/ed36548eb7da012232e139a01136b72d23f01716) | 2026-11-26 | lv2 sync: look up the per-call diagnostic switches once | 2 | 4 SPU/SPURS/threads |
+| 🆕 new | [`bb0b7532`](https://github.com/sp00nznet/ps3recomp/commit/bb0b7532ba414304e226c415a64d5f98266f047c) | 2026-11-25 | cellSaveData: ListSave2/ListLoad2 callbacks, AutoSave2, EnableOverlay | 4 | 3 values a title reads |
+| 🆕 new | [`f212bdb9`](https://github.com/sp00nznet/ps3recomp/commit/f212bdb909e4973c871bd6680418f6bb3dff291f) | 2026-11-25 | cellMsgDialog: progress-bar calls check the open dialog and its bars | 3 | 3 values a title reads |
+| 🆕 new | [`04c1ac1b`](https://github.com/sp00nznet/ps3recomp/commit/04c1ac1b9abe08222a4f6504907d271de8a7b62f) | 2026-11-25 | cellKb/cellMouse: SDK device maximum, untouched buffers, 6-byte mouse… | 6 | 3 values a title reads |
+| 🆕 new | [`9072e1f0`](https://github.com/sp00nznet/ps3recomp/commit/9072e1f02d04c16e5c98efc509c97fd066451b6a) | 2026-11-25 | Differential firmware call trace: PS3_CALLTRACE and tools/hle_diff.py | 16 | 3 values a title reads |
+| 🆕 new | [`650728f7`](https://github.com/sp00nznet/ps3recomp/commit/650728f7dc7646aa4e7d9040491429e3fc86f87f) | 2026-11-25 | cellL10n: the converters work on big-endian guest memory | 4 | 3 values a title reads |
+| 🆕 new | [`cb5b3503`](https://github.com/sp00nznet/ps3recomp/commit/cb5b35033e6b42e13a3b89c1ea19a35d0e96135a) | 2026-11-25 | cellRtc AddYears/AddMonths, export/import callbacks, cellSheap: guest… | 8 | 3 values a title reads |
+| 🆕 new | [`03b42b92`](https://github.com/sp00nznet/ps3recomp/commit/03b42b92cada872a0b25621e5e4f3a7c9498ed43) | 2026-11-25 | cellSync2, cellDaisy, cellUserInfo: guest layouts, byte order, callbacks | 6 | 4 SPU/SPURS/threads |
+| 🆕 new | [`6ef26906`](https://github.com/sp00nznet/ps3recomp/commit/6ef26906c37536fc5b54b8ed4e5981f6285dff93) | 2026-11-25 | cellGifDec/cellJpgDec: read the source and params at the guest offsets | 6 | 3 values a title reads |
+| 🆕 new | [`24a5bbee`](https://github.com/sp00nznet/ps3recomp/commit/24a5bbee3761d241399b6ecd5b35b683b1882b25) | 2026-11-25 | Module error codes: the bases the console's own modules use | 50 | 4 SPU/SPURS/threads |
+| 🆕 new | [`6a532602`](https://github.com/sp00nznet/ps3recomp/commit/6a5326026c2ed0b8e60efcc0f1c20a4c517af77d) | 2026-11-22 | test_spurs_jobchain_parallel: define g_rsx_main_release_hook (#729) | 1 | 0 docs/tests/CI |
+| 🆕 new | [`934f4790`](https://github.com/sp00nznet/ps3recomp/commit/934f4790d53d77617d9bbe16e272edce8a950f44) | 2026-11-22 | cellSpurs: run a job chain's jobs in parallel up to maxContention (SP… | 4 | 4 SPU/SPURS/threads |
+| 🆕 new | [`53f1dfbd`](https://github.com/sp00nznet/ps3recomp/commit/53f1dfbd7ffcbb8fb626b17ed1d913db3b16fe42) | 2026-11-22 | rsx draw engine: a converted-vertex cache; a repeated draw is not fet… | 11 | 2 renderer/runtime |
+| 🆕 new | [`6408e7c0`](https://github.com/sp00nznet/ps3recomp/commit/6408e7c08cfc8b0cdc02ee1ae624114fec132753) | 2026-11-22 | lwcond_real: keep the tombstone apart from guest address 0xFFFFFFFF o… | 1 | 2 renderer/runtime |
+| 🆕 new | [`ffd45485`](https://github.com/sp00nznet/ps3recomp/commit/ffd454852e65cf04ee5eb5da4cc4b5397b8ef9cf) | 2026-11-22 | sysprx: real sys_lwcond and sys_lwmutex_destroy behind PS3_LWCOND_REAL=1 | 6 | 2 renderer/runtime |
+| 🆕 new | [`343c8bd9`](https://github.com/sp00nznet/ps3recomp/commit/343c8bd9212fc6d40374fcd84dea0b03bd02d09a) | 2026-11-22 | ppu_lifter: PPU float results that match the console (#823) | 3 | 1 other platforms, tools or lifter |
 
 ## soyjxck/ps3recomp
 
